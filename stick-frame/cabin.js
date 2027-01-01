@@ -68,7 +68,7 @@ export function build(p = {}) {
   for(const g of [-1,1]){ add('base','2x6 treated','Base sill, treated','y',rect(-bl/2,bl/2,zc,zc+t),g*bw/2,g*(bw/2-t6),'y',bl,{mat:'treated'}); add('base','2x6 treated','Base sill, treated','x',rect(-bw/2+t6,bw/2-t6,zc,zc+t),g*bl/2,g*(bl/2-t6),'x',bw-2*t6,{mat:'treated'}); }
   const zs0=zc+t, bh=Math.min(zc+.125+6.7,zbT-7.25*I), bd=[.5,3,zs0,bh], low=bh<5.5; // the way in, on the right side
   const ventZ=low?[1.6,2.7]:[3.7,5.2], vents=[-bl/2+2.83,bl/2-2.83].map(u=>[u-7*I,u+7*I,...ventZ]);
-  for(const g of [-1,1]){ wall('base','2x6','Base ','y',g,g*bw/2,-bl/2,bl/2,zs0,zbT,g>0?[bd]:[]); wall('base','2x6','Base ','x',g,g*bl/2,-bw/2+t6,bw/2-t6,zs0,zbT);
+  for(const g of [-1,1]){ wall('base','2x6','Base ','y',g,g*bw/2,-bl/2,bl/2,zs0,zbT,g>0?[bd]:[]); wall('base','2x6','Base ','x',g,g*bl/2,-bw/2+t6,bw/2-t6,zs0,zbT); for(const k of [-1,1]) add('base','2x6','Base stud','x',rect(k*(bw/2-t6-1.5*t)-t/2,k*(bw/2-t6-1.5*t)+t/2,zs0+t,zbT),g*bl/2,g*(bl/2-t6),'z',zbT-zs0-t); // doubled ends, for the hold-downs
     const pl=(a,b,i,ax)=>add('base','2x6','Base top plate',ax,rect(a,b,zbT+i*t,zbT+(i+1)*t),g*(ax==='y'?bw:bl)/2,g*((ax==='y'?bw:bl)/2-t6),ax,b-a);
     pl(-bl/2,bl/2,0,'y'); pl(-bl/2+t6,bl/2-t6,1,'y'); pl(-bw/2+t6,bw/2-t6,0,'x'); pl(-bw/2,bw/2,1,'x');
     skin('basesheath','Plywood','Base plywood, 1/2 in','y',g,g*bw/2,-bl/2,bl/2,zc,B,0,PL,g>0?[bd]:vents,{mat:'ply'}); skin('basesheath','Plywood','Base plywood, 1/2 in','x',g,g*bl/2,-bw/2-PL,bw/2+PL,zc,B,0,PL,[],{mat:'ply'}); }
@@ -92,6 +92,7 @@ export function build(p = {}) {
   const U='walls', w4=(pl,g,f,a,b,ho)=>wall(U,'2x4','Wall ',pl,g,f,a,b,F,zT,ho);
   w4('y',-1,-W/2,-L/2,L/2,leftR); w4('y',1,W/2,pY,L/2,rough(right)); w4('x',1,L/2,-W/2+t4,W/2-t4,rough(rear)); w4('x',-1,-L/2,-W/2+t4,0,fWin); w4('y',1,0,-L/2+t4,pY,[]); w4('x',-1,pY,-t4,W/2-t4,[door]);
   const pc=2.75*I; post(U,'6x6','Porch corner post',W/2-pc,-L/2+pc,F,hz,{mat:'timber'});
+  add(U,'2x4','Porch jack stud','x',rect(0,t,F,hz),-L/2,-L/2+t4,'z',hz-F,{mat:'timber'}); add(U,'2x4','Porch jack stud','y',rect(pY-t,pY,F,hz),W/2-t4,W/2,'z',hz-F,{mat:'timber'});
   for(const k of [0,1]){ beam(U,'2x8','Porch header, one of a pair','x',-L/2+t/2+k*2*I,0,W/2,hz,{mat:'timber'}); beam(U,'2x8','Porch header, one of a pair','y',W/2-t/2-k*2*I,-L/2+t4,pY,hz,{mat:'timber'}); }
   for(const g of [-1,1]){ const P=(ax,f,a,b,i,gg=g)=>add(U,'2x4','Top plate',ax,rect(a,b,zT+i*t,zT+(i+1)*t),f,f-gg*t4,ax,b-a);
     P('y',g*W/2,-L/2,L/2,0); P('y',g*W/2,-L/2+t4,L/2-t4,1); P('x',g*L/2,-W/2+t4,W/2-t4,0); P('x',g*L/2,-W/2,W/2,1); if(g>0) for(const i of [0,1]){ P('y',0,-L/2+t4,pY,i,1); P('x',pY,-t4*(1-i),W/2-t4,i,-1); } }
@@ -105,12 +106,12 @@ export function build(p = {}) {
   const ry=[]; { const a=L/2-2, n=Math.round(2*a/(16*I)); for(let i=0;i<=n;i++) ry.push(-a+i*2*a/n); }
   const rafter=(y,g,name,mat)=>add(R,'2x8',name,'x',[[g*rb,zb(rb)],[g*xi,zPt],[g*W/2,zPt],[g*W/2,zb(W/2)],[g*E,zb(E)],[g*E,zb(E)+ct],[g*rb,zb(rb)+ct]],y-t/2,y+t/2,'d+',1,{slope:-g*s,mat});
   const zt0=zPt+xi*s/3, tx=xi-(zt0+5.5*I-ct-zPt)/s-.03, txb=Math.min(tx+5.5*I/s, xi-(zt0-ct-zPt)/s-.03);
-  ry.forEach(y=>{ for(const g of [-1,1]) rafter(y,g,'Rafter','timber'); add(R,'2x6','Rafter tie','x',[[-txb,zt0],[txb,zt0],[tx,zt0+5.5*I],[-tx,zt0+5.5*I]],y+t/2,y+1.5*t,'x',2*txb); });
+  ry.forEach(y=>{ for(const g of [-1,1]) rafter(y,g,'Rafter','timber'); add(R,'2x6','Rafter tie','x',[[-txb,zt0],[txb,zt0],[tx,zt0+5.5*I],[-tx,zt0+5.5*I]],y+(y>0?-t*1.5:t/2),y+(y>0?-t/2:t*1.5),'x',2*txb); });
   const Ls=(E-rb)*q, N=(g,d,n)=>[g*(rb+d/q+n*s/q), zb(rb)+ct-d*s/q+n/q], on=(g,d0,d1,n0,n1)=>[N(g,d0,n0),N(g,d1,n0),N(g,d1,n1),N(g,d0,n1)];
   for(const e of [-1,1]) for(const g of [-1,1]){ rafter(e*yB,g,'Barge rafter','timber'); const y0=e*(L/2-t4), y1=e*L/2, dw=(xi-rb)*q;
     add(R,'2x4','Raked wall plate','x',on(g,.25,(W/2-rb)*q,-5*I,-3.5*I),y0,y1,'d+',1,{slope:-g*s});
-    const n=Math.round(Ls/2); for(let i=0;i<=n;i++){ const d=Math.min(.03+i*Ls/n,Ls-t-.05); add(R,'2x4','Lookout','x',on(g,d,d+t,-3.5*I,0),e*(L/2-2)+e*t/2,e*(yB-t/2),'y',GO+2-1.5*t,{mat:'timber'}); }
-    for(let x=g<0?16*I:0;x<W/2-.8;x+=16*I){ const c=x, a=Math.max(c-t/2,0), b=c+t/2, zs=x=>zb(x)+ct-5*I*q; if(c===0&&g<0) continue; const l=c===0?-t/2:a; add(R,'2x4','Gable stud','x',[[g*l,zPt],[g*b,zPt],[g*b,zs(b)-.01],[g*l,zs(Math.abs(l))-.01]],y0,y1,'z',zs(a)-zPt); } }
+    const n=Math.round(Ls/2); for(let i=1;i<=n;i++){ const d=Math.min(.03+i*Ls/n,Ls-t-.05); add(R,'2x4','Lookout','x',on(g,d,d+t,-3.5*I,0),e*(L/2-2)+e*t/2,e*(yB-t/2),'y',GO+2-1.5*t,{mat:'timber'}); }
+    for(let x=g<0?16*I:0;x<W/2-.8;x+=16*I){ const c=x, a=Math.max(c-t/2,0), b=c+t/2, zs=x=>Math.min(zb(x)+ct-5*I*q,Math.abs(x)<t?zR-rd*I:1e9); if(c===0&&g<0) continue; const l=c===0?-t/2:a; add(R,'2x4','Gable stud','x',[[g*l,zPt],[g*b,zPt],[g*b,zs(b)-.01],[g*l,zs(Math.abs(l))-.01]],y0,y1,'z',zs(a)-zPt); } }
   // plywood deck and shingles, measured down the slope
   const dk=.625*I, yR=L/2+GO+.06, LS=Ls+.08;
   for(const g of [-1,1]){ add('roofing','Roof plywood','Roof plywood, 5/8 in','x',on(g,-.06,Ls,0,dk),-yR+.06,yR-.06,'y',2*yR,{mat:'ply',sheet:1,area:Ls*2*yR,lb:Ls*2*yR*1.8});
@@ -130,8 +131,9 @@ export function build(p = {}) {
 
   // ---- plywood, siding, windows and trim on the upper walls
   const hF=[0,W/2+.2,F-.1,hz], hR=[-L/2-.2,pY,F-.1,hz], UW=[['y',-1,-W/2,-L/2,L/2,left],['y',1,W/2,-L/2,L/2,[hR,...right]],['x',1,L/2,-W/2-PL,W/2+PL,rear],['x',-1,-L/2,-W/2-PL,W/2+PL,[...fWin,hF]],['y',1,0,-L/2+t4,pY,[]],['x',-1,pY,PL,W/2-t4,[door]]];
-  const G=F+3.0, solid={x:1e9,y:1e9}, run=(a,b,ho)=>{ const e=[a,...ho.flatMap(h=>[h[0],h[1]]),b]; let n=0; for(let i=0;i<e.length;i+=2) if(e[i+1]-e[i]>=SEG) n+=e[i+1]-e[i]; return n; };
+  const G=F+3.0, solid={x:1e9,y:1e9}, run=(a,b,ho)=>{ const e=[a,...ho.flatMap(h=>[h[0],h[1]]),b]; let n=0; for(let i=0;i<e.length;i+=2) if(e[i+1]-e[i]>=SEG) n+=e[i+1]-e[i]; return n; }, braces=[];
   solid.x=Math.min(run(-W/2,W/2,rough(rear)), run(-W/2,0,fWin)+run(0,W/2,[door])); solid.y=Math.min(run(-L/2,L/2,leftR), run(pY,L/2,rough(right))+PD);
+  [['y',-1,-W/2,-L/2,L/2,leftR],['y',1,W/2,pY,L/2,rough(right)],['x',1,L/2,-W/2,W/2,rough(rear)],['x',-1,-L/2,-W/2,0,fWin],['y',1,0,-L/2,pY,[]],['x',-1,pY,0,W/2,[door]]].forEach(([pl,g,f,a,b,ho])=>{ const e=[a,...ho.flatMap(h=>[h[0],h[1]]),b]; for(let i=0;i<e.length;i+=2) if(e[i+1]-e[i]>=SEG) braces.push({pl,g,f,a:e[i],b:e[i+1]}); });
   UW.forEach(([pl,g,f,a,b,ho],i)=>{ const porch=i>3, zA=F-(porch?0:.0), ext=pl==='y'&&!porch?SD:0, top=porch?zT-.07:zPt-.45;
     skin('sheath','Plywood','Wall plywood, 1/2 in',pl,g,f,a,b,F,zPt,0,PL,ho,{mat:'ply'}); lap(porch?'Porch wall siding':'Lap siding',pl,g,f,porch?a:a-ext,porch?b:b+ext,zA+(porch?0:.3),top,ho);
     const op=ho.filter(h=>h!==hF&&h!==hR), k=porch?.0:SD, lo=i===1?pY:a, hi=i===3?0:b;
@@ -172,11 +174,11 @@ export function build(p = {}) {
       const n=Math.ceil((P[0]-P[2])/(5.2*I)); for(let i=1;i<n;i++){ const u=P[0]-i*(P[0]-P[2])/n; if(Math.abs(u+tot/2)>.2) post(S,'2x2','Baluster',x,y0+u,Math.min(zt(u),F),F+u*k+2.86,{mat:'timber'}); } }
     const rail=(pl,a,b,c)=>{ if(b-a<.4) return; add(S,'2x6','Porch rail cap',pl,rect(a,b,F+3.38,F+3.5),c-t6/2,c+t6/2,pl,b-a,{mat:'timber'}); beam(S,'2x4','Porch rail',pl,c,a,b,F+3.09,{mat:'timber'}); beam(S,'2x4','Porch rail',pl,c,a,b,F+.25,{mat:'timber'});
       const n=Math.ceil((b-a)/(5.2*I)); for(let i=1;i<n;i++){ const u=a+i*(b-a)/n; pl==='x'?post(S,'2x2','Baluster',u,c,F+.54,F+3.09,{mat:'timber'}):post(S,'2x2','Baluster',c,u,F+.54,F+3.09,{mat:'timber'}); } };
-    rail('y',-L/2+t6,pY-SD,W/2-pc); const nx=x0-t4/2; post(S,'4x4','Porch newel post',nx,-L/2+pc,F,F+3.38,{mat:'timber'}); rail('x',SD,nx-t4/2,-L/2+pc); }
+    rail('y',-L/2+t6,pY-t,W/2-pc); const nx=x0-t4/2; post(S,'4x4','Porch newel post',nx,-L/2+pc,F,F+3.38,{mat:'timber'}); rail('x',t,nx-t4/2,-L/2+pc); }
 
   M.forEach(m=>{ if(m.axis[0]!=='d'||m.sheet) return; const h=Math.hypot(1,m.slope), v=m.pts.map(([u,z])=>(u+z*m.slope)/h); m.len=Math.max(...v)-Math.min(...v); });
 
-  const D={W,L,J,pitch,B,s,q,bw,bl,F,G,OV,GO,PD,pY,xs,ys,nS,z1,z2,z3,zT,zPt,zR,E,xi,ct,dk,yR,dx0,dx1,solid,low,nR,rise:xi*s,discs:[],nWin:wins.length,nRaft:ry.length,
+  const D={braces,hz,bd,leftR,rightR:rough(right),rearR:rough(rear),fWin,doorR:door,W,L,J,pitch,B,s,q,bw,bl,F,G,OV,GO,PD,pY,xs,ys,nS,z1,z2,z3,zT,zPt,zR,E,xi,ct,dk,yR,dx0,dx1,solid,low,nR,rise:xi*s,discs:[],nWin:wins.length,nRaft:ry.length,
     peak:zb(0)+ct+(dk+.07)*q, eave:zb(E), walls:W*L, gross:(W+2*SD)*(L+2*SD), porch:W/2*PD, inside:(W-2*t4)*(L-2*t4)-(W/2)*PD, roofArea:2*LS*2*yR, roofPlan:4*(E+.05)*yR, clear:zT-F, stairRun:tot};
   // Ring footing 2 ft wide, made as deep as it takes to hold the top-heavy shape down in wind. The 8 in curb sits on it.
   const fwd=2, cx=bw/2-t6/2, cy=bl/2-t6/2, perim=2*(2*cx+2*cy), curb=perim*8*I*(zc+.25); let dep=1; const Mo=overturn(D,-1), hold=d=>.6*(weight(M)+(perim*fwd*d+curb)*150)*(cx+fwd/2);
