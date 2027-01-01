@@ -171,7 +171,7 @@ export function checks({members,D}, snow=50){
   const V=wr*D.xE*sp, rise=D.zr-D.zT, Hz=wr*sp*half*half/2/rise, w=wr*sp, Mb=w*half*half/8;
   const ax=(V*D.s+Hz)/D.q/(3.5*5.5), fb=Mb*12/S(3.5,5.5); put('Main roof timbers, sasu',fb+ax,900*1.3*1.15,'psi',`4x6s 3 ft apart, full snow, bending and push along the timber added together. The ties at mid height are ignored`);
   put('Main roof timbers in wind',16*sp*(half*D.q)**2/8*12/S(3.5,5.5),900*1.3*1.6,'psi',`16 lb per sq ft square on to a ${(half*D.q).toFixed(1)} ft long slope`);
-  put('Spreading at the feet',Hz,4*3.5*180*1.15,'lb','Outward push of each sasu against the 3 1/2 x 4 in of wood left beyond its slot. Steep roofs push out far less than low ones');
+  put('Spreading at the feet',Hz,2.5*3.5*180*1.15,'lb','Outward push of each sasu against the 3 1/2 x 2 1/2 in of wood left beyond its slot. Steep roofs push out far less than low ones');
   const ps=D.pu[1]-D.pu[2], c=-D.Y-D.yF, perp=ps*D.q*((snow/D.q+dead/D.q)*1); put('Roof poles past the gable',perp*c*c/2*12/S(3.5,3.5),900*1.5*1.15,'psi',`4x4s about ${(ps*D.q).toFixed(1)} ft apart, holding up ${ftx(c)} of roof beyond the front wall`);
   const tail=(D.xe-D.pu[0])*D.q, wt2=(snow/D.q/D.q+dead/D.q/D.q)*D.rs; put('Rafter tails at the eaves',wt2*tail*tail/2*12/S(1.5,3.5),900*1.5*1.15*1.15,'psi',`2x4s ${Math.round(D.rs*12)} in apart, running ${ftx(tail)} past the lowest pole`);
   put('Long beam over the veranda',V*3*12/S(5.5,9.5)+20*81/8*12/S(5.5,9.5),1350*1.15,'psi','A 6x10 spanning 9 ft with two crossing beams landing on it, so the view stays open');
