@@ -134,7 +134,8 @@ export function build(p = {}) {
   let solid={x:1e9,y:1e9}, stucco=0, ply=0;
   walls.forEach(([pl,g,pp,ho,di])=>{ const c=g*mid(pl), end=(pl==='y'?Fy:Fx), rab=pl==='y'&&g===-1, isDoor=h=>h===door;
     // studs between the posts
-    for(let i=0;i<pp.length-1;i++){ const a=pp[i]+h6,b=pp[i+1]-h6, h=ho.find(h=>h[0]>=a-.01&&h[1]<=b+.01), t=.0625, st=(u,z0,z1)=>z1-z0>.15&&add('walls','2x6','Stud',pl,rect(u-t,u+t,z0,z1),c-h6,c+h6,'z',z1-z0,{mat:'stud'}), pt=(n,u0,u1,z)=>add('walls','2x6',n,pl,rect(u0,u1,z,z+2*t),c-h6,c+h6,pl,u1-u0,{mat:'stud'});
+    for(let i=0;i<pp.length-1;i++){ const a=pp[i]+h6,b=pp[i+1]-h6, h0=ho.find(h=>h[0]>=a-.01&&h[1]<=b+.01), t=.0625, h=h0&&rab&&h0[2]===bz?[h0[0],h0[1],bz-9*I,h0[3]]:h0, // the bay sill sits lower, under the bay corbels
+       st=(u,z0,z1)=>z1-z0>.15&&add('walls','2x6','Stud',pl,rect(u-t,u+t,z0,z1),c-h6,c+h6,'z',z1-z0,{mat:'stud'}), pt=(n,u0,u1,z)=>add('walls','2x6',n,pl,rect(u0,u1,z,z+2*t),c-h6,c+h6,pl,u1-u0,{mat:'stud'});
       if(h&&isDoor(h)) { pt('Bottom plate',a,h[0],F); pt('Bottom plate',h[1],b,F); } else pt('Bottom plate',a,b,F); pt('Top plate',a,b,zPl-2*t);
       const n=Math.ceil((b-a)/(16*I)), us=[a+t,b-t]; for(let k=1;k<n;k++) us.push(a+k*(b-a)/n);
       us.forEach(u=>{ if(h&&u>h[0]-.07&&u<h[1]+.07){ if(!isDoor(h)) st(u,F+2*t,h[2]-2*t); if(h[3]<zPl-1) st(u,h[3]+5.5*I,zPl-2*t); } else st(u,F+2*t,zPl-2*t); });
