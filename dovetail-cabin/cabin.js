@@ -10,7 +10,7 @@ const I = 1/12, PCF = 34, WET = 41, TREATED = 53, DRY = 34; // lb per cubic foot
 export const LAYERS = [
   {id:'footing', who:'You, with a concrete delivery or a mixer', name:'Ten concrete piers', step:'Dig ten holes past the 12 in frost line by hand, shifting one a few inches if it meets a big root. Pour a 30 in square pad in each, then a 12 in round pier.'},
   {id:'sill', who:'You and a helper', name:'First timbers', step:'Bolt the two long treated timbers to the piers over sill seal. Cut the first dovetails on them, then drop the two end timbers on. Check the diagonals until they match.'},
-  {id:'joists', who:'You', name:'Floor joists', step:'Bolt a 2x8 ledger along the inside of each long timber and hang 2x8 joists, 16 in apart.'},
+  {id:'joists', who:'You', name:'Floor joists', step:'Bolt a 2x8 ledger along the inside of each long timber and hang 2x8 joists, no more than 16 in apart.'},
   {id:'deck', who:'You', name:'Plank floor', step:'Lay 2x6 tongue and groove planks. This is your dry, level workbench for cutting the rest of the timbers.'},
   {id:'walls', who:'You and a helper', name:'Dovetailed walls', step:'Every corner uses the same two cuts, so make one plywood pattern and mark every timber from it. Cut on sawhorses, set the timber, and pin it to the one below. Cut the pieces beside the openings to length first, so few are full length. The top two long timbers step out to carry the roof.'},
   {id:'gable', who:'You', name:'Framed gables', step:'Frame the two triangles with studs and board them. There are no corners up there for a dovetail to lock. An upright offcut of wall timber carries each end of the ridge.'},
@@ -19,7 +19,7 @@ export const LAYERS = [
   {id:'cover', who:'You', name:'Roof covering', step:'Roll out underlayment, then screw down metal panels cut to length. Metal is light, sheds snow and needles, and does not burn. Cedar shakes look older and weigh a little more.'},
   {id:'open', who:'You', name:'Door and windows', step:'Line each opening with a frame that slides on a wood key and is not nailed to the timbers. Keep the gap at the top, because the walls shrink down a little as they dry.'},
   {id:'chink', who:'You', name:'Chinking', step:'Push foam backer rod into each gap from both sides and tool flexible log chinking over it. Leave this until the timbers have had a few dry months.'},
-  {id:'step', who:'You', name:'Steps and stones', step:'Stack six treated timbers for the steps. Lay loose stones between the piers, leaving gaps for air.'},
+  {id:'step', who:'You', name:'Steps and stones', step:'Stack six treated timbers for the steps, with 3/4 in spacers between the layers so every rise is 6 1/4 in. Lay loose stones between the piers, leaving gaps for air.'},
   {id:'furn', who:'You', name:'Furniture', step:'Optional, and not in the materials list. A table under the big window, a bench and some shelves.'}
 ];
 
@@ -73,7 +73,7 @@ export function build(p = {}) {
   const n2=rd+n1, n3=n2+.5*I; let roofA=0;
   const slab=(layer,nom,name,n0,na,x1,o={})=>{ for(const g of [-1,1]){ const A=x1*q*(yB-yF); if(nom==='Plywood') roofA+=A; add(layer,nom,name,'x',[N(g,-n0*s/q,n0),N(g,x1,n0),N(g,x1,na),N(g,-na*s/q,na)],yF,yB,'y',yB-yF,{sheet:1,area:A,vol:A*(na-n0),slope:-g*s,...o}); } };
   slab('sheath','Plywood','Roof plywood, 1/2 in',n2,n3,xe,{mat:'ply'});
-  for(const g of [-1,1]){ const x0=xe+rd*s/q; add('sheath','1x8','Eave board','x',[[g*(x0-.1),U(xe)+up-7.25*I],[g*(x0-.1+n1),U(xe)+up-7.25*I],[g*(x0-.1+n1),U(xe)+up-.07],[g*(x0-.1),U(xe)+up-.07]],yF,yB,'y',yB-yF,{mat:'edge'});
+  for(const g of [-1,1]){ const x0=xe+.1; add('sheath','1x8','Eave board','x',[[g*(x0-.1),U(xe)+up-7.25*I],[g*(x0-.1+n1),U(xe)+up-7.25*I],[g*(x0-.1+n1),U(xe)+up-.07],[g*(x0-.1),U(xe)+up-.07]],yF,yB,'y',yB-yF,{mat:'edge'});
     for(const [y0,y1] of [[yF-n1,yF],[yB,yB+n1]]) add('sheath','1x8','Gable edge board','x',[N(g,-(n3-7.25*I)*s/q,n3-7.25*I),N(g,xe,n3-7.25*I),N(g,xe,n3),N(g,-n3*s/q,n3)],y0,y1,'d',1,{slope:-g*s,mat:'edge'}); }
   const th=metal?.02:.12, LSl=xe+.12;
   if(metal){ for(const g of [-1,1]){ const np=Math.ceil((yB-yF+.1)/3), y0=yF-.09, tot=yB-yF+.18; for(let i=0;i<np;i++){ const a=y0+i*3, b=Math.min(a+3,y0+tot), A=(b-a)*LSl*q; add('cover','Metal','Roof panel, 3 ft wide','x',[N(g,-n3*s/q,n3),N(g,LSl,n3),N(g,LSl,n3+.02),N(g,-(n3+.02)*s/q,n3+.02)],a,b-.004,'d',LSl*q,{slope:-g*s,mat:'steel',sheet:1,area:A,vol:A*.0015}); for(const r of [0,1,2]) if(a+r+.06<b) add('cover','Metal','Roof panel rib','x',[N(g,.02,n3),N(g,LSl,n3),N(g,LSl,n3+.085),N(g,.02,n3+.085)],a+r,a+r+.07,'d',1,{slope:-g*s,mat:'steel',sheet:1,vol:1e-4}); }
@@ -106,7 +106,7 @@ export function build(p = {}) {
   for(const g of [-1,1]) for(const j of [-1,1]){ rod(g*xw,j*(yw-1),1); } for(const o of O.slice(1,3)) for(const u of [o.u0-.4,o.u1+.4]) rod(o.at,u,1); for(const x of [-(xw-1),O[0].u0-.4,O[0].u1+.4]) rod(x,-yw,0); for(const x of [-(xw-1),O[3].u1+.4,xw-1]) rod(x,yw,0);
 
   // ---- two steps of stacked treated timber
-  const dx=(O[0].u0+O[0].u1)/2, sh=5.5*I, sw=7.5*I; for(let i=0;i<4;i++) add('step','6x8 treated','Step timber','y',rect(-yo-.14-(i+1)*sw,-yo-.14-i*sw-.01,.1,.1+sh),dx-2,dx+2,'x',4,{mat:'timber'}); for(let i=0;i<2;i++) add('step','6x8 treated','Step timber','y',rect(-yo-.14-(i+1)*sw,-yo-.14-i*sw-.01,.1+sh,.1+2*sh),dx-2,dx+2,'x',4,{mat:'timber'});
+  const dx=(O[0].u0+O[0].u1)/2, sh=5.5*I, sw=7.5*I; for(let i=0;i<4;i++) add('step','6x8 treated','Step timber','y',rect(-yo-.14-(i+1)*sw,-yo-.14-i*sw-.01,n1,n1+sh),dx-2,dx+2,'x',4,{mat:'timber'}); for(let i=0;i<2;i++) add('step','6x8 treated','Step timber','y',rect(-yo-.14-(i+1)*sw,-yo-.14-i*sw-.01,2*n1+sh,2*n1+2*sh),dx-2,dx+2,'x',4,{mat:'timber'});
 
   M.forEach(m=>{ if(m.tim||m.axis[0]!=='d'||m.sheet) return; const g=Math.hypot(1,m.slope), v=m.pts.map(([u,z])=>(u+z*m.slope)/g); m.len=Math.max(...v)-Math.min(...v); });
   const sum=f=>M.filter(f).reduce((a,m)=>a+m.vol,0);
