@@ -7,7 +7,7 @@ Each design has its own folder and its own page. Folders share no files, so chan
 - `dzong/`: the one-story dzong-style cabin, laid out the same way.
 - `stick-frame/`: the timber cabin's shape in conventional stud framing, laid out the same way.
 - `lookout/`: a 14 x 14 ft fire lookout after the Forest Service's L-4 cab, laid out the same way.
-- `log-cabin/`: a round-log cabin inspired by Dick Proenneke's, laid out the same way. It has no build drawings yet.
+- `log-cabin/`: a round-log cabin inspired by Dick Proenneke's, laid out the same way.
 - `dovetail-cabin/`: a cabin of stacked, squared timbers with half-dovetail corners, laid out the same way.
 - `minka/`: a gassho-style Japanese farmhouse in lumberyard sizes, laid out the same way.
 

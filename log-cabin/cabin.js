@@ -48,16 +48,17 @@ export function build(p = {}) {
   const fw=3*I, O=[op('front','Door',.1,32*I+fw,1,11,gz),op('right','Big window',.6,26*I+fw,5,9,wz),op('right','Small window',-4.1,23*I+fw,7,9,wz),op('left','Side window',-4.2,26*I+fw,7,9,wz)];
   if(fire) O.push(op('back','Fireplace',0,4.6,0,7,gz));
 
+  let sticks=0;
   // ---- log walls. Each log is carved over the log below it and over the two it crosses at the corners
   const dense=(a,len)=>{ const o=[]; for(let i=-7;i<=7;i++) o.push((a+i/7*(r+.02))/len); return o; };
   const wallLog=(wall,k)=>{ const gab=wall==='front'||wall==='back', z0=(gab?gz:wz)(k), sg=wall==='front'||wall==='left'?-1:1, at=sg*(gab?yw:xw), jit=(((k*7+sg*3)%5)-2)*.02, half=(gab?xo:yo)+CR+jit, cross=gab?xw:yw;
     const gable=gab&&z0>zE-.2, zc=z0-c/2, hasCross=gab?k<NL:k>0, lim=z=>(zr-.015-z)/s, full=gable?Math.min(half,lim(z0-r)):half;
-    const cuts=O.filter(o=>o.wall===wall&&k>=o.k0&&k<=o.k1).sort((a,b)=>a.u0-b.u0), seg=[]; let u=-full; for(const o of cuts){ seg.push([u,o.u0]); u=o.u1; } seg.push([u,full]);
+    const cuts=O.filter(o=>o.wall===wall&&k>=o.k0&&k<=o.k1).sort((a,b)=>a.u0-b.u0), seg=[]; let u=-full; for(const o of cuts){ seg.push([u,o.u0]); u=o.u1; } seg.push([u,full]); const sid=cuts.length?++sticks:0, whole=2*full-(full===half?2*jit:0); // a log with openings is laid whole and sawn out later
     for(const [a,b] of seg){ const len=b-a, nom=len-(full===half?(a===-full?jit:0)+(b===full?jit:0):0), P=v=>gab?[v,at,z0]:[at,v,z0];
       const fix=v=>{ const al=gab?v[0]:v[1], ac=(gab?v[1]:v[0])-at; let z=v[2]; if(k>0&&Math.abs(ac)<r) z=Math.max(z,z0-c+Math.sqrt(r*r-ac*ac)); if(hasCross) for(const g of [-1,1]){ const d=al-g*cross; if(Math.abs(d)<r) z=Math.max(z,zc+Math.sqrt(r*r-d*d)); } v[2]=z;
         if(gab){ const m=lim(z); if(Math.abs(v[0])>m) v[0]=Math.sign(v[0])*Math.max(m,.02); } return v; };
       const rings=[]; if(hasCross) for(const g of [-1,1]) if(g*cross>a&&g*cross<b) rings.push(...dense(g*cross-a,len));
-      const layer=k===0?'sill':gable?'roof':'walls', short=cuts.length>0; log(layer,'8 in log',k===0?(gab?'Short sill log':'Long sill log')+(short?', beside the fireplace':''):gable?(short?'Gable log, beside the door':'Gable log'):short?(gab?'Wall log, beside the '+(wall==='back'?'fireplace':'door'):'Wall log, beside a window'):gab?'Short wall log':'Long wall log',P(a),P(b),r,{fix,rings,hew:1,len:nom}); } };
+      const layer=k===0?'sill':gable?'roof':'walls', short=cuts.length>0; log(layer,'8 in log',k===0?(gab?'Short sill log':'Long sill log')+(short?', beside the fireplace':''):gable?(short?'Gable log, beside the door':'Gable log'):short?(gab?'Wall log, beside the '+(wall==='back'?'fireplace':'door'):'Wall log, beside a window'):gab?'Short wall log':'Long wall log',P(a),P(b),r,{fix,rings,hew:1,len:nom,...(sid?{stick:{id:sid,len:whole,at:a+full}}:{})}); } };
   for(let k=0;k<16;k++) for(const w of ['left','right','front','back']) if(w==='front'||w==='back'||k<NL) wallLog(w,k);
 
   // ---- eave logs, purlins, ridge: they run out 3 ft 6 in at the door. The ridge stops at the wall when there is a chimney
@@ -111,13 +112,14 @@ export const lbs = m => m.lb ?? volume(m)*(m.log?WET:PCF);
 // Scribner log rule for logs (the sawmill way to count a log's lumber), plain nominal size for lumber. Poles are too thin to count.
 export const nominalBF = (nom,ft) => { if(/log/.test(nom)){ const d=parseInt(nom)-.7; return (.79*d*d-2*d-4)*ft/16; } if(/pole/.test(nom)) return 0; const [a,b]=nom.split('x').map(Number); return a*b/12*ft; };
 const rank = nom => isLog(nom)?1000+parseInt(nom):nominalBF(nom,1);
+// A wall log that crosses an opening is bought and laid whole, so its pieces stay together in one stick.
 // Pack cut lengths into even stock lengths (first fit, longest first).
 export function takeoff(ms){
   const by={}; ms.forEach(m=>{ if(!m.sheet) (by[m.nom]??=[]).push(m); });
   return Object.entries(by).map(([nom,list])=>{
-    const sorted=[...list].sort((a,b)=>b.len-a.len), feet=b=>b.reduce((t,x)=>t+x.size,0);
-    const pack=base=>{ const bins=[]; sorted.forEach(m=>{ const need=m.len+.03; let b=bins.find(b=>b.left>=need);
-      if(!b){ const size=Math.max(Math.ceil((m.len-1e-6)/2)*2, base); b={size,left:size+.03}; bins.push(b);} b.items??=[]; b.items.push({m,at:b.size+.03-b.left}); b.left-=need; }); return bins; };
+    const units=new Map(); list.forEach(m=>{ const k=m.stick?'s'+m.stick.id:m.id; const u=units.get(k)||{len:m.stick?m.stick.len:m.len,ms:[]}; u.ms.push(m); units.set(k,u); }); const sorted=[...units.values()].sort((a,b)=>b.len-a.len), feet=b=>b.reduce((t,x)=>t+x.size,0);
+    const pack=base=>{ const bins=[]; sorted.forEach(w=>{ const need=w.len+.03; let b=bins.find(b=>b.left>=need);
+      if(!b){ const size=Math.max(Math.ceil((w.len-1e-6)/2)*2, base); b={size,left:size+.03}; bins.push(b);} b.items??=[]; const at=b.size+.03-b.left; w.ms.forEach(m=>b.items.push({m,at:at+(m.stick?m.stick.at:0)})); b.left-=need; }); return bins; };
     const bins=[18,16,14,12,10,8].map(pack).reduce((a,b)=>feet(b)<feet(a)?b:a);
     const stock={}; bins.forEach(b=>stock[b.size]=(stock[b.size]||0)+1);
     const parts={}; list.forEach(m=>{ const p=parts[m.name]??={n:0,lo:1e9,hi:0}; p.n++; p.lo=Math.min(p.lo,m.len); p.hi=Math.max(p.hi,m.len); });
