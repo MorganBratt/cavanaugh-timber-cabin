@@ -1,7 +1,7 @@
 id,group,item,unit,price,follows_lumber_percent,basis,source,note,checked
 tax,Settings,Sales tax,percent,8.7,0,Listed,https://www.avalara.com/us/en/taxrates/state-rates/washington/counties/skagit.html,Lowest 2027 rate in Skagit County. Check the rate at the store or delivery address,2027-01-01
 spare,Settings,Extra boards for defects and offcuts,percent,10,0,Estimate,,Added to 1x boards and tongue and groove only,2027-01-01
-long,Settings,Extra for sticks longer than 20 ft,percent,30,0,Estimate,,The Arlington mill adds $1 a board foot over 20 ft,2027-01-01
+long,Settings,Extra for sticks longer than 20 ft,percent,30,0,Estimate,,The Arlington mill adds $1 a board foot over 20 ft. Not added to boards, which can be joined,2027-01-01
 low,Settings,Low end of the likely range,percent,-20,0,Estimate,,,2027-01-01
 high,Settings,High end of the likely range,percent,30,0,Estimate,,,2027-01-01
 soft,Settings,Softer market: change in lumber prices,percent,-15,0,Estimate,https://treefrogcreative.ca/forest-products-sector-faces-another-challenging-year-as-housing-recovery-pushed-to-2028-era/,A planning guess. Forecasters expect flat prices in 2027 with the risk on the low side,2027-01-01
