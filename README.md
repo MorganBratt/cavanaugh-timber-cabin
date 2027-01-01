@@ -4,6 +4,7 @@ Each design has its own folder and its own page. Folders share no files, so chan
 
 - `index.html`: the page that lists the designs.
 - `timber-cabin/`: the 12 x 16 ft timber cabin. `cabin.js` holds the framing, lumber takeoff and load checks, `app.js` is the 3D viewer, and `files/` has the build drawings (PDF), model (STL, inches) and cut list (CSV).
+- `dzong/`: the one-story dzong-style cabin, laid out the same way. It has no build drawings yet.
 
 To add a design, make a folder with its own `index.html`, scripts, files and `preview.jpg`, then add an entry to the list in the main `index.html`.
 
