@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cavanaugh log cabin</title>
+<meta name="claude:search" content="Interactive 3D model of a small round-log cabin inspired by Dick Proenneke's cabin at Twin Lakes, Alaska. Step through the log work in build order, click any log for its size and weight, and read the log list, cutting plan, first-pass load checks and Skagit County permit notes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--wash:#fafaf5;--ink:#1f2118;--soft:#575a4a;--kemar:#3f4f2a;--deep:#2a361b;--line:#d8d8c8;--gold:#e9a21b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;color-scheme:light;background:var(--wash);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zilla Slab",Rockwell,Georgia,serif;line-height:1.08;margin:0;font-weight:600}
+h1{font-size:32px}h2{font-size:36px;text-wrap:balance}h3{font-size:20px}
+p{margin:0;max-width:68ch}a{color:var(--kemar)}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 372px;height:min(100vh,980px);min-height:640px}
+#stage{position:relative;overflow:hidden;background:#aebcc4}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#views{position:absolute;left:16px;top:16px;display:flex;flex-wrap:wrap;gap:6px;right:16px}
+button{font:600 15px/1.2 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--wash);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--kemar)}
+button[aria-pressed=true]{background:var(--kemar);border-color:var(--kemar);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#pick{position:absolute;left:16px;bottom:16px;max-width:min(340px,calc(100% - 32px));background:var(--wash);padding:12px 16px;border-radius:4px;box-shadow:0 2px 14px #0004}
+#pick.right{left:auto;right:16px;max-width:min(270px,calc(100% - 32px))}
+#pick,#views{z-index:2}#pick b{font:600 20px/1.15 "Zilla Slab",serif;display:block}
+#pick span{display:block;color:var(--soft)}
+.tag[hidden]{display:none}.tag{position:absolute;left:0;top:0;pointer-events:none;background:var(--deep);color:#fff;font:600 14px/1 "Source Sans 3",sans-serif;padding:5px 7px;border-radius:3px;white-space:nowrap}
+#panel{background:var(--wash);border-left:10px solid var(--kemar);padding:20px 20px 28px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+#panel p{color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-block:1px solid var(--line);padding-block:12px}
+.facts b{display:block;font:600 26px/1.1 "Zilla Slab",serif}.facts span{font-size:14px;line-height:1.25;color:var(--soft);display:block}
+fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:700;padding:0;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;width:100%}
+.seg{display:flex}.seg button{flex:1;border-radius:0;margin-left:-1px;padding:8px 4px}.seg button:first-child{border-radius:4px 0 0 4px;margin:0}.seg button:last-child{border-radius:0 4px 4px 0}
+input[type=range]{width:100%;height:32px;accent-color:var(--kemar);margin:0}
+.step{min-height:7.6em}.who{display:block;font-weight:700;color:var(--kemar);margin-top:4px}
+.tag.head{background:none;color:var(--ink);padding:0;font-weight:700}#stage #views button{background:var(--wash)}#stage #views button[aria-pressed=true]{background:var(--kemar)}
+#patterns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:28px 48px;align-items:start}.pat{display:grid;grid-template-columns:86px minmax(0,1fr);gap:2px 10px;align-items:center;margin-top:10px}.pat small{grid-column:2;color:var(--soft);font-size:14px;line-height:1.3}
+.stock{display:flex;height:26px;background:repeating-linear-gradient(135deg,#d0d1c0 0 4px,#e9eadd 4px 8px)}.stock span{background:#a27a56;color:#fff;border-right:2px solid var(--wash);font-size:13px;line-height:26px;text-align:center;overflow:hidden;white-space:nowrap}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+label.c{display:flex;align-items:center;gap:8px;min-height:36px;font-size:15px;line-height:1.2}
+label.c input{width:20px;height:20px;accent-color:var(--kemar);flex:none}
+.band{padding:56px 24px}.in{max-width:1240px;margin:auto;display:grid;gap:24px}
+.dark{background:var(--kemar);color:#fff}.dark a{color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
+.big{display:flex;flex-wrap:wrap;gap:16px 48px}.big b{display:block;font:600 40px/1 "Zilla Slab",serif}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 12px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;vertical-align:top}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td button{min-height:36px;padding:4px 10px;white-space:nowrap}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.meter{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 150px;gap:4px 20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.meter small{font-size:14px;color:var(--soft);display:block}.bar{height:16px;background:#e3e4d6}.bar i{display:block;height:100%;background:var(--kemar)}.bar i.hot{background:var(--gold)}
+ul{margin:0;padding-left:1.15em;display:grid;gap:8px}
+@media(max-width:900px){#app{grid-template-columns:minmax(0,1fr);height:auto}#stage{height:66vh;min-height:420px}#panel{border-left:0;border-top:10px solid var(--kemar)}.two{grid-template-columns:minmax(0,1fr)}.band{padding:40px 16px}h2{font-size:30px}}
+@media(max-width:600px){.meter{grid-template-columns:minmax(0,1fr) auto}.meter .bar{grid-column:1/-1;grid-row:2}#views button{padding:8px 10px;font-size:14px}table{font-size:14px}.wide{display:none}}
+.all{display:inline-block;margin-bottom:6px;font-size:15px;color:var(--kemar)}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<main id="app">
+  <section id="stage" aria-label="3D model">
+    <div id="views" role="group" aria-label="Views"></div>
+    <div id="pick" aria-live="polite"><b>Loading the model</b><span>Drag to turn, scroll to zoom, click a log for its size.</span></div>
+  </section>
+  <aside id="panel">
+    <div><a class="all" href="../">All designs</a>
+<h1>Cavanaugh log cabin</h1><p id="sub" style="margin-top:6px"></p></div>
+    <div class="facts" id="facts"></div>
+    <div><div class="lab"><span>Build order</span><span id="stepn"></span></div>
+      <input type="range" id="step" min="1" max="12" value="12" aria-label="Build step"><p class="step" id="steptxt"></p></div>
+    <div><div class="lab">Pull the layers apart</div><input type="range" id="explode" min="0" max="100" value="0" aria-label="Pull the layers apart"></div>
+    <fieldset><legend>Roof covering</legend><div class="seg" data-k="sod"><button data-v="1">Sod and moss</button><button data-v="0">Cedar shakes</button></div></fieldset>
+    <fieldset><legend>Stone fireplace</legend><div class="seg" data-k="fire"><button data-v="0">Left out</button><button data-v="1">Included</button></div><p style="margin-top:8px">A fireplace needs a building permit, so the no-permit version leaves it out.</p></fieldset>
+    <fieldset><legend>Show</legend><div class="checks" id="layers"></div></fieldset>
+  </aside>
+</main>
+<section class="band dark"><div class="in">
+  <h2>How it fits the county's 200 sq ft allowance</h2>
+  <div class="two">
+    <ul>
+      <li>The county exempts one-story detached buildings of 200 sq ft or less. This one is <b id="gross"></b> sq ft measured to the outside of the logs. An 11 x 15 ft room inside 8 in logs would come to about 202, so this one is 2 in smaller each way.</li>
+      <li>The log ends stick out 9 in past each corner. A box drawn around their tips would be <b id="crown"></b> sq ft, and the roof covers <b id="roofplan"></b>. Ask whether the county counts either one.</li>
+      <li>It is plainly one story. The floor is only <b id="floorh"></b> off the ground, with no loft.</li>
+      <li>The building may not be used for sleeping, so the bunk is a bench here.</li>
+    </ul>
+    <ul>
+      <li>No heating unless the shell meets the energy code. Bare 8 in logs are unlikely to, so the fireplace is off by default. To have one, apply for a permit and expect an engineer's design for the chimney.</li>
+      <li>No plumbing unless the water source is approved.</li>
+      <li>It still has to meet zoning setbacks, stay out of critical areas and floodways, and be built to code for snow, wind and earthquake.</li>
+      <li>Get a written answer from Planning and Development Services, 360-416-1320, before you fell a tree.</li>
+    </ul>
+  </div>
+  <h3>If the logs come from your own land</h3>
+  <ul>
+    <li>The logs add up to about <b id="logbf"></b> board feet by the Scribner log rule. State rules let an owner cut less than 5,000 board feet in twelve months for personal use without a forest practices application. The count includes anything else you cut that year. Check with the Department of Natural Resources that building logs count as personal use, and that nothing special applies near the shore.</li>
+    <li>The county says not to clear in or near lakes, streams and wetlands, where protected strips can be 300 ft or wider. Ask for a critical areas review first.</li>
+    <li>Look for straight trees 9 to 10 in across at chest height for the walls, and three about 14 in for the ridge and purlins. Douglas fir is strong. Western red cedar resists rot better but is weaker, so the three big logs would need to be larger.</li>
+  </ul>
+  <p>Sources: <a href="https://classic.skagitcountywa.gov/PlanningAndPermit/Documents/2023BuildingCode/SIGNED_BuildingCodeOrdinance_06272023.pdf">2023 county building code ordinance</a>, <a href="https://classic.skagitcountywa.gov/PlanningandPermit/Documents/forms/Building/Construction%20Exempt%20from%20Building%20Permit.pdf">county list of exempt construction</a>, <a href="https://classic.skagitcountywa.gov/PlanningAndPermit/Documents/forms/Clearing/Clearing%20and%20Forest%20Practices.pdf">county clearing and forest practices sheet</a> and <a href="https://app.leg.wa.gov/WAC/default.aspx?cite=222-16-050">state rule WAC 222-16-050</a>, read 31 December 2026.</p>
+</div></section>
+<section class="band"><div class="in">
+  <h2>Logs and materials</h2>
+  <div class="big" id="totals"></div>
+  <p>Sizes are the log's thickness halfway along, with the bark off. Pieces are packed into even lengths with saw cuts allowed for. Cut three or four spare wall logs, because some will twist or split. Log board feet use the Scribner rule. Press a size to find it in the model.</p>
+  <div class="scroll"><table><thead><tr><th>Size</th><th>Buy</th><th class="n">Pieces cut</th><th class="n wide">Heaviest</th><th class="n">Board feet</th><th class="wide">Used for (cut length in feet)</th></tr></thead><tbody id="lumber"></tbody></table></div>
+  <div class="row"><button id="csv">Copy cut list</button><button id="csvdl" hidden>Download cut list (CSV)</button><button id="stl" hidden>Download model (STL, inches)</button><span id="msg" role="status"></span></div>
+  <div><h2 style="font-size:28px;margin:12px 0 8px">Cutting plan</h2><p>How each length you buy gets cut. Hatching is offcut. Boards and roof poles are left out because you cut those to fit as you go. The Cut sheet view at the top shows every piece.</p></div><div id="patterns"></div>
+  <div><h3 style="margin-bottom:10px">Also needed</h3><ul id="other"></ul></div>
+</div></section>
+<section class="band"><div class="in"><h2>What comes from the original, and what changed</h2>
+<p>Proenneke built his cabin in 1967 and 1968 with hand tools. The details come from the <a href="https://npgallery.nps.gov/GetAsset/45429af1-795a-4ddd-ac76-cf47ae0db8a4">National Register of Historic Places file</a>, the <a href="https://www.nps.gov/lacl/learn/historyculture/proennekes-cabin.htm">National Park Service page</a> and photographs. Sources disagree on its size: 10 x 12 ft in the register file, 12 x 16 on the park page, and 11 x 15 from <a href="https://blog.lostartpress.com/category/dick-proenneke/page/5/">Lost Art Press</a>, which published the book on his handcraft. This design follows the last.</p>
+<div class="two"><div><h3 style="margin-bottom:10px">Kept</h3><ul>
+  <li>Peeled round logs, saddle notched at the corners, with the ends left showing.</li>
+  <li>A low roof on a ridge log, two purlins and two eave logs that run out over the door, with round poles laid side by side on top.</li>
+  <li>Sod and moss over a waterproof sheet, held in by poles along the edges.</li>
+  <li>A plank Dutch door with wooden hinges in the gable end.</li>
+  <li>Three small windows, two on one side and one on the other, at his widths. The big one looks out over the table.</li>
+  <li>The beach stone fireplace on the end wall facing the door, if you switch it on.</li></ul></div>
+<div><h3 style="margin-bottom:10px">Changed</h3><ul>
+  <li><b>Concrete piers</b> from the start. His first logs sat on gravel and were replaced in 2003.</li>
+  <li><b>A plank floor</b> on joists, where he had gravel.</li>
+  <li><b>12 in ridge and purlins</b>, sized for 50 psf of snow on top of wet sod.</li>
+  <li><b>Steel pins, threaded rods and a plywood roof deck</b>, because the county is earthquake country.</li>
+  <li><b>A scribed groove</b> under every log, so less chinking is needed in a wet climate.</li>
+  <li><b>Settling gaps</b> above the door and windows. They allow 6% of the opening height, the figure in a <a href="https://www.iccsafe.org/wp-content/uploads/ICC-400-2017-ANSI-PC-Draft-pdf.pdf">2017 draft of the log building standard</a>.</li>
+  <li><b>Judged from photographs:</b> the roof slope, overhangs, log sizes and number of logs. The furniture layout is this design's own.</li></ul></div></div></div></section>
+<section class="band" style="background:#eff0e5"><div class="in">
+  <h2>First-pass load checks</h2>
+  <p>Each bar shows how much of the allowed limit is used. Loads are 50 psf roof snow and 85 mph wind, which the <a href="https://gis.skagitcountywa.gov/arcgis/rest/services/Planning/SnowLoadZonesWebMap/MapServer/4">county map</a> gives at Lake Cavanaugh. Other sites need their own values. Logs are assumed to be sound, straight Douglas fir, as strong as No. 2 sawn timbers.</p>
+  <div id="checks"></div>
+  <p>These are simple hand formulas on single members. They leave out the notches, most joints, snow drifting, slope of the ground and the walls beside the door acting on their own. With the covering chosen here, the roof alone weighs about <b id="roofw"></b> lb before any snow. In an earthquake that weight is what pushes on the walls, so shakes are the easier choice and sod is the faithful one. The chimney is not checked at all. Have a structural engineer review it before anyone builds it, permit or no permit.</p>
+</div></section>
+<script type="module" src="app.js"></script>
+</body></html>
