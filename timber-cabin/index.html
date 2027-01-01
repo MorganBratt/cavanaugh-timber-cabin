@@ -68,6 +68,7 @@ ul{margin:0;padding-left:1.15em;display:grid;gap:8px}
     <div><a class="all" href="../">All designs</a>
 <h1>Cavanaugh timber cabin</h1><p id="sub" style="margin-top:6px"></p></div>
     <div class="facts" id="facts"></div>
+    <p id="costfact"></p>
     <div><div class="lab"><span>Build order</span><span id="stepn"></span></div>
       <input type="range" id="step" min="1" max="13" value="13" aria-label="Build step"><p class="step" id="steptxt"></p></div>
     <div><div class="lab">Pull the layers apart</div><input type="range" id="explode" min="0" max="100" value="0" aria-label="Pull the layers apart"></div>
@@ -100,10 +101,11 @@ ul{margin:0;padding-left:1.15em;display:grid;gap:8px}
   <div class="big" id="totals"></div>
   <p>Pieces are packed into standard even lengths with saw cuts allowed for. Add about 10% to boards for defects and offcuts. Press a size to find it in the model.</p>
   <div class="scroll"><table><thead><tr><th>Size</th><th>Buy</th><th class="n">Pieces cut</th><th class="n wide">Heaviest</th><th class="n">Board feet</th><th class="wide">Used for (cut length in feet)</th></tr></thead><tbody id="lumber"></tbody></table></div>
-  <div class="row"><button id="csv">Copy cut list</button><button id="csvdl" hidden>Download cut list (CSV)</button><button id="stl" hidden>Download model (STL, inches)</button><a href="files/cabin-build-drawings.pdf">Build drawings (PDF, 24 sheets)</a><span id="msg" role="status"></span></div>
+  <div class="row"><button id="csv">Copy cut list</button><button id="csvdl" hidden>Download cut list (CSV)</button><button id="stl" hidden>Download model (STL, inches)</button><a href="files/cabin-build-drawings.pdf">Build drawings (PDF, 25 sheets)</a><span id="msg" role="status"></span></div>
   <div><h2 style="font-size:28px;margin:12px 0 8px">Cutting plan</h2><p>How each length you buy gets cut. Hatching is offcut. Floor, roof and siding boards are left out because you cut those to fit as you go. The Cut sheet view at the top shows every piece, boards included.</p></div><div id="patterns"></div>
   <div><h3 style="margin-bottom:10px">Also needed</h3><ul id="other"></ul></div>
 </div></section>
+<section class="band" id="costs"></section>
 <section class="band" style="background:#f1ebe7"><div class="in">
   <h2>First-pass load checks</h2>
   <p>Each bar shows how much of the allowed limit is used. Loads are 50 psf roof snow and 85 mph wind, which the <a href="https://gis.skagitcountywa.gov/arcgis/rest/services/Planning/SnowLoadZonesWebMap/MapServer/4">county map</a> gives at Lake Cavanaugh. Other sites need their own values. Timbers are Douglas fir, No. 1 grade.</p>

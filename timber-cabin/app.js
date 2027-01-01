@@ -233,3 +233,9 @@ function frame(now){ requestAnimationFrame(frame); if(anim){ const k=Math.min(1,
 renderer.domElement.addEventListener('pointerdown',()=>anim=null);
 cam.aspect=stage.clientWidth/stage.clientHeight; rebuild(); view('finished',true); requestAnimationFrame(frame);
 window.cabin={view,st,rebuild,get C(){return C},stl,csv};
+// Costs: shared prices in ../prices, this design's extras in costs.js. The page still works if they don't load.
+{ let cost; const say0=say, figures0=figures;
+  say=m=>{ say0(m); const t=m?cost?.piece(m):st.find&&cost?.size(st.find); if(t) $('pick').children[1].append(t); };
+  figures=()=>{ figures0(); cost?.update(); };
+  Promise.all([import('../prices/pricing.js'),import('./costs.js')]).then(async([p,{extras}])=>{ cost=await p.mount($('costs'),$('costfact'),document.title,()=>({T,extras:extras(C)})); })
+    .catch(e=>{ console.warn(e); $('costs').hidden=$('costfact').hidden=true; }); }

@@ -68,6 +68,7 @@ ul{margin:0;padding-left:1.15em;display:grid;gap:8px}
     <div><a class="all" href="../">All designs</a>
 <h1>Cavanaugh minka</h1><p id="sub" style="margin-top:6px"></p></div>
     <div class="facts" id="facts"></div>
+    <p id="costfact"></p>
     <div><div class="lab"><span>Build order</span><span id="stepn"></span></div>
       <input type="range" id="step" min="1" max="14" value="14" aria-label="Build step"><p class="step" id="steptxt"></p></div>
     <div><div class="lab">Pull the layers apart</div><input type="range" id="explode" min="0" max="100" value="0" aria-label="Pull the layers apart"></div>
@@ -118,10 +119,11 @@ ul{margin:0;padding-left:1.15em;display:grid;gap:8px}
   <div class="big" id="totals"></div>
   <p>Sizes are planed lumber, so a 6x8 is really 5 1/2 x 7 1/2 in. Pieces are packed into even lengths with saw cuts allowed for. Weights assume dry framing lumber at 34 lb per cubic foot and treated lumber at 45. Fresh timber weighs more. Press a size to find it in the model.</p>
   <div class="scroll"><table><thead><tr><th>Size</th><th>Buy</th><th class="n">Pieces cut</th><th class="n wide">Heaviest</th><th class="n">Board feet</th><th class="wide">Used for (cut length in feet)</th></tr></thead><tbody id="lumber"></tbody></table></div>
-  <div class="row"><button id="csv">Copy cut list</button><button id="csvdl" hidden>Download cut list (CSV)</button><button id="stl" hidden>Download model (STL, inches)</button><a href="files/minka-build-drawings.pdf">Build drawings (PDF, 27 sheets)</a><span id="msg" role="status"></span></div>
+  <div class="row"><button id="csv">Copy cut list</button><button id="csvdl" hidden>Download cut list (CSV)</button><button id="stl" hidden>Download model (STL, inches)</button><a href="files/minka-build-drawings.pdf">Build drawings (PDF, 28 sheets)</a><span id="msg" role="status"></span></div>
   <div><h2 style="font-size:28px;margin:12px 0 8px">Cutting plan</h2><p>How each length you buy gets cut. Hatching is offcut. Boards are left out because you cut those to fit as you go. The Cut sheet view at the top shows every piece.</p></div><div id="patterns"></div>
   <div><h3 style="margin-bottom:10px">Also needed</h3><ul id="other"></ul></div>
 </div></section>
+<section class="band" id="costs"></section>
 <section class="band"><div class="in"><h2>What is traditional and what is not</h2>
 <div class="two"><ul>
   <li><b>Slope.</b> Gassho roofs run from <a href="https://projects.mcah.columbia.edu/jaanus/node/4484">45 to 60 degrees</a>, and the later ones are steeper. The default here is 53, which is easier to work on. Switch to 60 for the full Shirakawa-go shape. It is about 3 ft taller and catches more wind.</li>

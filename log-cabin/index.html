@@ -68,6 +68,7 @@ ul{margin:0;padding-left:1.15em;display:grid;gap:8px}
     <div><a class="all" href="../">All designs</a>
 <h1>Cavanaugh log cabin</h1><p id="sub" style="margin-top:6px"></p></div>
     <div class="facts" id="facts"></div>
+    <p id="costfact"></p>
     <div><div class="lab"><span>Build order</span><span id="stepn"></span></div>
       <input type="range" id="step" min="1" max="12" value="12" aria-label="Build step"><p class="step" id="steptxt"></p></div>
     <div><div class="lab">Pull the layers apart</div><input type="range" id="explode" min="0" max="100" value="0" aria-label="Pull the layers apart"></div>
@@ -106,10 +107,11 @@ ul{margin:0;padding-left:1.15em;display:grid;gap:8px}
   <div class="big" id="totals"></div>
   <p>Sizes are the log's thickness halfway along, with the bark off. Pieces are packed into even lengths with saw cuts allowed for. Logs that cross the door or a window are bought whole, because you saw the openings out after the walls are up. Order three or four spare wall logs, because some will twist or split. Log board feet use the Scribner rule. Press a size to find it in the model.</p>
   <div class="scroll"><table><thead><tr><th>Size</th><th>Buy</th><th class="n">Pieces cut</th><th class="n wide">Heaviest</th><th class="n">Board feet</th><th class="wide">Used for (cut length in feet)</th></tr></thead><tbody id="lumber"></tbody></table></div>
-  <div class="row"><button id="csv">Copy cut list</button><button id="csvdl" hidden>Download cut list (CSV)</button><button id="stl" hidden>Download model (STL, inches)</button><a href="files/log-cabin-build-plans.pdf">Build plans (PDF, 25 sheets)</a><span id="msg" role="status"></span></div>
+  <div class="row"><button id="csv">Copy cut list</button><button id="csvdl" hidden>Download cut list (CSV)</button><button id="stl" hidden>Download model (STL, inches)</button><a href="files/log-cabin-build-plans.pdf">Build plans (PDF, 26 sheets)</a><span id="msg" role="status"></span></div>
   <div><h2 style="font-size:28px;margin:12px 0 8px">Cutting plan</h2><p>How each length you buy gets cut. Hatching is offcut. Boards and roof poles are left out because you cut those to fit as you go. The Cut sheet view at the top shows every piece.</p></div><div id="patterns"></div>
   <div><h3 style="margin-bottom:10px">Also needed</h3><ul id="other"></ul></div>
 </div></section>
+<section class="band" id="costs"></section>
 <section class="band"><div class="in"><h2>What comes from the original, and what changed</h2>
 <p>Proenneke built his cabin in 1967 and 1968 with hand tools. The details come from the <a href="https://npgallery.nps.gov/GetAsset/45429af1-795a-4ddd-ac76-cf47ae0db8a4">National Register of Historic Places file</a>, the <a href="https://www.nps.gov/lacl/learn/historyculture/proennekes-cabin.htm">National Park Service page</a> and photographs. Sources disagree on its size: 10 x 12 ft in the register file, 12 x 16 on the park page, and 11 x 15 from <a href="https://blog.lostartpress.com/category/dick-proenneke/page/5/">Lost Art Press</a>, which published the book on his handcraft. This design follows the last.</p>
 <div class="two"><div><h3 style="margin-bottom:10px">Kept</h3><ul>

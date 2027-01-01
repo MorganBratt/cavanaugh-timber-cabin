@@ -1,0 +1,99 @@
+id,group,item,unit,price,follows_lumber_percent,basis,source,note,checked
+tax,Settings,Sales tax,percent,8.7,0,Listed,https://www.avalara.com/us/en/taxrates/state-rates/washington/counties/skagit.html,Lowest 2027 rate in Skagit County. Check the rate at the store or delivery address,2027-01-01
+spare,Settings,Extra boards for defects and offcuts,percent,10,0,Estimate,,Added to 1x boards and tongue and groove only,2027-01-01
+long,Settings,Extra for sticks longer than 20 ft,percent,30,0,Estimate,,The Arlington mill adds $1 a board foot over 20 ft,2027-01-01
+low,Settings,Low end of the likely range,percent,-20,0,Estimate,,,2027-01-01
+high,Settings,High end of the likely range,percent,30,0,Estimate,,,2027-01-01
+soft,Settings,Softer market: change in lumber prices,percent,-15,0,Estimate,https://treefrogcreative.ca/forest-products-sector-faces-another-challenging-year-as-housing-recovery-pushed-to-2028-era/,A planning guess. Forecasters expect flat prices in 2027 with the risk on the low side,2027-01-01
+slump,Settings,2009-style slump: change in lumber prices,percent,-50,0,Listed,https://www.minneapolisfed.org/article/2009/forest-products-taken-to-the-woodshed,"Lumber fell almost half from May 2005 to May 2009, while building permits fell about three quarters",2027-01-01
+spike,Settings,Tariff or supply squeeze: change in lumber prices,percent,20,0,Estimate,https://www.nahb.org/news-and-economics/housing-economics/national-statistics/framing-lumber-prices,A planning guess. Canadian lumber pays tariffs and duties,2027-01-01
+2x4,Framing lumber,"2x4 Douglas fir, kiln dried",ft,0.61,70,Listed,https://www.dunnlumber.com/douglas-fir-framing-lumber-2x4-2-better-premium-kiln-dried-s4s-df24pkdgrp.html,,2027-01-01
+2x6,Framing lumber,"2x6 Douglas fir, kiln dried",ft,0.87,70,Listed,https://www.dunnlumber.com/douglas-fir-framing-lumber-2x6-2-better-premium-kiln-dried-s4s-df26pkdgrp.html,,2027-01-01
+2x8,Framing lumber,"2x8 Douglas fir, kiln dried",ft,1.49,70,Listed,https://www.dunnlumber.com/douglas-fir-framing-lumber-2x8-rl-2-better-premium-kiln-dried-s4s-df28pkdrl.html,,2027-01-01
+2x10,Framing lumber,"2x10 hem-fir, kiln dried",ft,1.48,70,Listed,https://www.dunnlumber.com/hem-fir-2x10-framing-lumber-2-better-kiln-dried-s4s-hf210kd-hf210kdgrp.html,,2027-01-01
+2x12,Framing lumber,"2x12 Douglas fir, kiln dried",ft,2.84,70,Listed,https://www.dunnlumber.com/douglas-fir-framing-lumber-2x12-16-2-better-premium-kiln-dried-s4s-df21216pkd.html,,2027-01-01
+2x2,Framing lumber,"2x2, green cedar",ft,1.48,30,Listed,https://www.dunnlumber.com/all-departments/lumber-plywood/lumber/cedar-lumber/cedar-boards.html,,2027-01-01
+3x6,Timbers and logs,"3x6 Douglas fir, green",ft,3.18,40,Listed,https://www.dunnlumber.com/all-departments/lumber-plywood/lumber/framing-lumber/heavy-timbers.html,,2027-01-01
+4x4,Timbers and logs,"4x4 Douglas fir, kiln dried",ft,4.78,40,Listed,https://www.dunnlumber.com/all-departments/lumber-plywood/lumber/framing-lumber/heavy-timbers.html,"No. 1, free of heart, sold for looks. No. 2 green timber should cost less",2027-01-01
+4x6,Timbers and logs,"4x6 Douglas fir, kiln dried",ft,7.18,40,Listed,https://www.dunnlumber.com/all-departments/lumber-plywood/lumber/framing-lumber/heavy-timbers.html,"No. 1, free of heart, sold for looks. No. 2 green timber should cost less",2027-01-01
+4x8,Timbers and logs,"4x8 Douglas fir, kiln dried",ft,10.78,40,Listed,https://www.dunnlumber.com/all-departments/lumber-plywood/lumber/framing-lumber/heavy-timbers.html,"No. 1, free of heart, sold for looks. No. 2 green timber should cost less",2027-01-01
+4x10,Timbers and logs,"4x10 Douglas fir, kiln dried",ft,13.48,40,Listed,https://www.dunnlumber.com/all-departments/lumber-plywood/lumber/framing-lumber/heavy-timbers.html,"No. 1, free of heart, sold for looks. No. 2 green timber should cost less",2027-01-01
+4x12,Timbers and logs,4x12 Douglas fir,ft,16.2,40,Estimate,https://www.dunnlumber.com/all-departments/lumber-plywood/lumber/framing-lumber/heavy-timbers.html,Same price per board foot as the 4x10,2027-01-01
+6x6,Timbers and logs,"6x6 Douglas fir, green",ft,10.88,40,Listed,https://www.dunnlumber.com/all-departments/lumber-plywood/lumber/framing-lumber/heavy-timbers.html,"No. 1, free of heart, sold for looks. No. 2 green timber should cost less",2027-01-01
+6x8,Timbers and logs,"6x8 Douglas fir, green",ft,14.48,40,Listed,https://www.dunnlumber.com/all-departments/lumber-plywood/lumber/framing-lumber/heavy-timbers.html,"No. 1, free of heart, sold for looks. No. 2 green timber should cost less",2027-01-01
+6x10,Timbers and logs,"6x10 Douglas fir, green",ft,18.08,40,Listed,https://www.dunnlumber.com/all-departments/lumber-plywood/lumber/framing-lumber/heavy-timbers.html,"No. 1, free of heart, sold for looks. No. 2 green timber should cost less",2027-01-01
+8x8,Timbers and logs,"8x8 Douglas fir, rough cut, from a mill in Arlington",ft,22.4,40,Listed,https://washingtontimbercompany.com/prices/,"$4.20 a board foot, or $3.60 on orders of 4,000 board feet. Planing costs extra",2027-01-01
+8 in log,Timbers and logs,"8 in log, hand peeled",ft,10.5,40,Listed,https://timberlandlogworks.com/products,"A Colorado dealer, because no Washington dealer posts prices. Logs bought green and peeled yourself should cost much less",2027-01-01
+10 in log,Timbers and logs,"10 in log, hand peeled",ft,12.5,40,Listed,https://timberlandlogworks.com/products,"A Colorado dealer, because no Washington dealer posts prices. Logs bought green and peeled yourself should cost much less",2027-01-01
+12 in log,Timbers and logs,"12 in log, hand peeled",ft,15,40,Listed,https://timberlandlogworks.com/products,"A Colorado dealer, because no Washington dealer posts prices. Logs bought green and peeled yourself should cost much less",2027-01-01
+5 in pole,Timbers and logs,"5 in pole, peeled",ft,7.5,40,Estimate,https://timberlandlogworks.com/products,Between the dealer's 4 in and 6 in prices,2027-01-01
+3 in pole,Timbers and logs,3 in pole,ft,2.4,40,Estimate,https://www.dunnlumber.com/all-departments/lumber-plywood/lumber/treated-lumber.html,Based on an 8 ft treated pole 4 in thick at $18.88,2027-01-01
+2x6 treated,Treated lumber,2x6 treated,ft,2.0,60,Estimate,https://www.dunnlumber.com/all-departments/lumber-plywood/lumber/treated-lumber.html,Dunn lists a no-incision grade at $2.48,2027-01-01
+4x4 treated,Treated lumber,4x4 treated,ft,2.1,50,Listed,https://www.dunnlumber.com/all-departments/lumber-plywood/lumber/treated-lumber.html,,2027-01-01
+4x6 treated,Treated lumber,"4x6 treated, graded",ft,4.25,50,Estimate,https://www.dunnlumber.com/all-departments/lumber-plywood/lumber/treated-lumber.html,Landscape grade is $3.36,2027-01-01
+4x8 treated,Treated lumber,"4x8 treated, graded",ft,7.5,50,Estimate,,,2027-01-01
+6x6 treated,Treated lumber,"6x6 treated, graded",ft,6.5,50,Estimate,https://www.dunnlumber.com/all-departments/lumber-plywood/lumber/treated-lumber.html,Landscape grade is $5.11,2027-01-01
+6x8 treated,Treated lumber,"6x8 treated, graded",ft,11,50,Estimate,,,2027-01-01
+treating,Treated lumber,Extra for treated 2x10 joists,ft,1.25,0,Estimate,,,2027-01-01
+1x2,Boards,1x2 whitewood,ft,0.45,40,Estimate,,,2027-01-01
+1x3,Boards,1x3 whitewood,ft,0.56,40,Listed,https://www.dunnlumber.com/all-departments/lumber-plywood/lumber/framing-lumber.html,,2027-01-01
+1x4,Boards,1x4 whitewood,ft,0.84,40,Listed,https://www.dunnlumber.com/all-departments/lumber-plywood/lumber/framing-lumber.html,,2027-01-01
+1x6,Boards,"1x6 spruce, No. 2",ft,1.88,40,Listed,https://www.dunnlumber.com/spruce-1x6-2-boards-kiln-dried-s4s-sp16.html,Cedar costs more,2027-01-01
+1x8,Boards,"1x8 spruce, No. 2",ft,2.48,40,Listed,https://www.dunnlumber.com/spruce-1x8-2-boards-kiln-dried-s4s-sp18.html,Cedar costs more,2027-01-01
+1x10,Boards,"1x10 spruce, No. 2",ft,3.28,40,Listed,https://www.dunnlumber.com/spruce-1x10-2-boards-kiln-dried-s4s-sp110-sp110grp.html,Cedar costs more,2027-01-01
+2x6 T&G,Boards,2x6 tongue and groove fir decking,ft,2.68,50,Listed,https://www.dunnlumber.com/douglas-fir-2x6-select-dex-kiln-dried-tongue-groove-deck-wc200-seldexdf26tg-seldexdf26tggrp.html,,2027-01-01
+ply12,Plywood,"1/2 in plywood, 4 x 8 ft",sheet,45,70,Estimate,https://www.washingtoncontractors.org/news/wa-construction-material-costs-2026/,$32 to $40 for contractors in March 2026. Plywood has gone up since,2027-01-01
+ply58,Plywood,"5/8 in plywood, 4 x 8 ft",sheet,55,70,Estimate,,,2027-01-01
+ply34,Plywood,"3/4 in tongue and groove plywood, 4 x 8 ft",sheet,77.88,70,Listed,https://www.dunnlumber.com/all-departments/lumber-plywood/plywood-sheetgoods.html,,2027-01-01
+concrete,Concrete and anchors,Ready-mix concrete,cu yd,205,5,Listed,https://www.washingtoncontractors.org/news/wa-construction-material-costs-2026/,Middle of $185 to $220 near Seattle,2027-01-01
+shortload,Concrete and anchors,"Short-load fee, under 5 cu yd",each,175,0,Listed,https://concretecalc.us/concrete-prices-in-washington/,Middle of $50 to $300,2027-01-01
+rebar,Concrete and anchors,"Rebar and forms, per yard of concrete",cu yd,75,10,Estimate,,,2027-01-01
+postbase,Concrete and anchors,"Steel post base, 6x6",each,65,10,Listed,https://www.truevalue.com/product/101552/simpson-strong-tie-zmax-6-in-x-6-in-12-ga-post-base-101552/,,2027-01-01
+postbase8,Concrete and anchors,Heavy 8x8 post base with hold-down,each,160,10,Estimate,,,2027-01-01
+holddown,Concrete and anchors,Hold-down with its bolt,each,60,10,Estimate,,,2027-01-01
+anchor,Concrete and anchors,"Anchor bolt with plate washer, 5/8 in",each,7,10,Estimate,,,2027-01-01
+standing,Roofing,Standing seam metal with trim,sq ft,6,10,Listed,https://www.washingtoncontractors.org/news/wa-construction-material-costs-2026/,Top of the $4 to $6 contractor range,2027-01-01
+panel,Roofing,Screw-down metal panels with trim,sq ft,4,10,Listed,https://www.washingtoncontractors.org/news/wa-construction-material-costs-2026/,Top of the $2.50 to $4 range,2027-01-01
+shakes,Roofing,Cedar shakes or shingles,sq ft,9,25,Estimate,https://www.washingtoncontractors.org/news/wa-construction-material-costs-2026/,Contractors pay $5 to $7 a sq ft. Dunn lists premium shakes at $10.60,2027-01-01
+asphalt,Roofing,Asphalt shingles,bundle,42,10,Estimate,https://www.washingtoncontractors.org/news/wa-construction-material-costs-2026/,,2027-01-01
+membrane,Roofing,Self-sticking roof membrane,sq ft,1.1,10,Estimate,,,2027-01-01
+underlay,Roofing,Roof underlayment,sq ft,0.35,10,Estimate,,,2027-01-01
+rubber,Roofing,Rubber roofing and drainage mat,sq ft,2.25,10,Estimate,,,2027-01-01
+soil,Roofing,Light soil with moss and grass,cu yd,70,0,Estimate,,,2027-01-01
+thatch,Roofing,"Synthetic thatch, Class A fire rating",sq ft,10,10,Estimate,https://theroofingbrief.com/thatched-roof-cost/,Listings run about $6 to $13,2027-01-01
+win18,Windows and doors,"Window, 18 x 36 in, tempered",each,280,10,Estimate,,,2027-01-01
+win24,Windows and doors,"Window, about 24 x 36 in, tempered",each,300,10,Estimate,,,2027-01-01
+win30,Windows and doors,"Window, 30 x 36 in, tempered",each,340,10,Estimate,https://homedepot.com/b/Doors-Windows-Windows-Single-Hung-Windows/30-in-x-36-in/N-5yc1vZas73Zbwo5nZ1z1z0ne,Plain glass runs about $200 to $380,2027-01-01
+win36,Windows and doors,"Window, 36 x 36 in, tempered",each,390,10,Estimate,,,2027-01-01
+sash,Windows and doors,"Four-pane wood sash, tempered",each,260,10,Estimate,,A custom item. Get a quote,2027-01-01
+door,Windows and doors,Outside door with frame and lock,each,500,10,Estimate,,,2027-01-01
+plankdoor,Windows and doors,"Planks, hinges and latch for a homemade door",each,300,20,Estimate,,,2027-01-01
+barnrail,Windows and doors,Barn-door rail and rollers,each,150,5,Estimate,,,2027-01-01
+shoji,Windows and doors,Shoji screen,each,250,10,Estimate,,,2027-01-01
+bolt34,Hardware,"Timber bolt, 3/4 x 12 in, with nut",each,8.74,5,Listed,https://www.seaport-marine.com/products/3-4-galvanized-timber-bolts?variant=47072765903159,,2027-01-01
+washer34,Hardware,"Round iron washer, 3/4 in",each,3.05,5,Listed,https://boltdepot.com/Ogee_washers_Hot_dipped_galvanized_steel,By the hundred,2027-01-01
+bolt58,Hardware,"Galvanized bolt, 5/8 in, with nut",each,6,5,Estimate,,,2027-01-01
+washer58,Hardware,"Round iron washer, 5/8 in",each,2.91,5,Listed,https://boltdepot.com/Ogee_washers_Hot_dipped_galvanized_steel,By the hundred,2027-01-01
+rod58,Hardware,"Galvanized threaded rod, 5/8 in",ft,10.36,5,Listed,https://www.homedepot.com/p/332733627,Zinc-plated rod should cost less,2027-01-01
+rodset,Hardware,"Spring, washers and nuts for one rod",each,15,5,Estimate,,,2027-01-01
+pin,Hardware,"Steel pin, 5/8 x 12 in",each,2.5,5,Estimate,,,2027-01-01
+screw,Hardware,Long structural screw,each,1.5,5,Estimate,,,2027-01-01
+hanger,Hardware,"Joist hanger, 2x8",each,2.89,5,Listed,https://www.doitbest.com/product/121975/simpson-strong-tie-zmax-2x8-face-mount-joist-hanger-121975/,,2027-01-01
+tie,Hardware,Rafter or joist tie,each,2.5,5,Estimate,,,2027-01-01
+strap,Hardware,Heavy steel strap,each,12,5,Estimate,,,2027-01-01
+hinge,Hardware,Heavy strap hinge,each,16,5,Estimate,,,2027-01-01
+wingbolt,Hardware,"Bolt, 1/2 x 14 in, with wing nut",each,8,5,Estimate,,,2027-01-01
+fasteners,Hardware,"Nails, screws, lags and small brackets",lot,350,5,Estimate,,,2027-01-01
+wrap,Finish and site,House wrap and tape,sq ft,0.25,5,Estimate,,,2027-01-01
+flashing,Finish and site,Window and wall flashing,lot,200,5,Estimate,,,2027-01-01
+stain,Finish and site,"Stain, oil, paint or wood treatment",lot,350,0,Estimate,,,2027-01-01
+gravel,Finish and site,Gravel and loose stone,lot,200,0,Estimate,,,2027-01-01
+stucco,Finish and site,Stucco on wire lath,sq ft,2.5,0,Estimate,,,2027-01-01
+plaster,Finish and site,Plaster on cement board,sq ft,3.5,0,Estimate,,,2027-01-01
+clear,Finish and site,Clear polycarbonate panel,sq ft,2.5,0,Estimate,,,2027-01-01
+chinking,Finish and site,Log chinking with backer rod,ft,1.7,0,Estimate,https://twincreeksloghomes.com/products/perma-chink-chinking,From a $305 pail that we assume covers about 200 ft,2027-01-01
+rope,Finish and site,"Natural rope, 3/8 in",ft,0.45,0,Estimate,,,2027-01-01
+capstone,Finish and site,"Flat stone, 12 to 16 in across",each,30,0,Estimate,,,2027-01-01
+step,Finish and site,Stone step,each,120,0,Estimate,,,2027-01-01
+tatami,Finish and site,Tatami mat,each,250,0,Estimate,,,2027-01-01
+fireplace,Finish and site,"Stone, mortar, firebrick and flue for the fireplace",ton,400,0,Estimate,,,2027-01-01

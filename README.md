@@ -1,6 +1,6 @@
 # Cavanaugh cabin designs
 
-Each design has its own folder and its own page. Folders share no files, so changing one design can't affect another.
+Each design has its own folder and its own page. Folders share no files except the price list, so changing one design can't affect another.
 
 - `index.html`: the page that lists the designs.
 - `timber-cabin/`: the 12 x 16 ft timber cabin. `cabin.js` holds the framing, lumber takeoff and load checks, `app.js` is the 3D viewer, and `files/` has the build drawings (PDF), model (STL, inches) and cut list (CSV).
@@ -10,6 +10,22 @@ Each design has its own folder and its own page. Folders share no files, so chan
 - `log-cabin/`: a round-log cabin inspired by Dick Proenneke's, laid out the same way.
 - `dovetail-cabin/`: a cabin of stacked, squared timbers with half-dovetail corners, laid out the same way.
 - `minka/`: a gassho-style Japanese farmhouse in lumberyard sizes, laid out the same way.
+
+- `prices/`: the one shared part. `prices.csv` is the price list for every design, `pricing.js` does the sums and `index.html` compares the designs.
+
+## Updating prices
+
+Edit `prices/prices.csv` on GitHub, or in a spreadsheet, and commit it. Every page then shows the new costs, and no code has to change.
+
+- Change `price`, and set `checked` to the date (YYYY-MM-DD).
+- `follows_lumber_percent` is how much of a change in lumber prices that item follows, from 0 to 100.
+- The rows in the `Settings` group hold the sales tax, the likely range and the market scenarios.
+- Keep the `id` column as it is. The designs look prices up by it.
+- On any design's page you can type in your own quotes and press "Download prices (CSV)". That file can replace `prices.csv`.
+
+The cost sheet at the end of each PDF shows the prices from the day the PDF was made. For a current one, press "Print this cost sheet" on the design's page.
+
+Each design's `costs.js` lists what it needs besides lumber. Lumber amounts come from `cabin.js`.
 
 To add a design, make a folder with its own `index.html`, scripts, files and `preview.jpg`, then add an entry to the list in the main `index.html`.
 

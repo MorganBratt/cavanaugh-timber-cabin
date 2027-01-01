@@ -14,6 +14,7 @@ p{margin:8px 0 0;color:#65514b;max-width:60ch}
 .designs li{max-width:620px}
 .designs img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;margin-bottom:14px}
 .designs a{color:#6b1d18}.links{display:flex;flex-wrap:wrap;gap:6px 20px}
+.cost{font-weight:600;color:#241613}.cost:empty{display:none}
 a:focus-visible{outline:3px solid #e9a21b;outline-offset:3px}
 </style></head><body><main>
 <h1>Cavanaugh cabin designs</h1>
@@ -23,31 +24,44 @@ a:focus-visible{outline:3px solid #e9a21b;outline-offset:3px}
 <li><a href="timber-cabin/"><img src="timber-cabin/preview.jpg" alt="Timber cabin with a steep roof and a wide upper room on a smaller base"></a>
 <h2><a href="timber-cabin/">Timber cabin</a></h2>
 <p>A 12 x 16 ft room under a steep gable roof, resting on crossing beams over a smaller base.</p>
+<p class="cost" data-cost="timber-cabin"></p>
 <p class="links"><a href="timber-cabin/">Open the 3D model</a><a href="timber-cabin/files/cabin-build-drawings.pdf">Build drawings (PDF)</a></p></li>
 <li><a href="dzong/"><img src="dzong/preview.jpg" alt="Small cabin with a white sloping base, a red band and a low, wide roof on big brackets"></a>
 <h2><a href="dzong/">Dzong cabin</a></h2>
 <p>A one-story, 192 sq ft cabin in the style of a Bhutanese dzong, with a sloping white base, a red band, a timber window bay and a low roof on big crossing beams.</p>
+<p class="cost" data-cost="dzong"></p>
 <p class="links"><a href="dzong/">Open the 3D model</a><a href="dzong/files/dzong-build-drawings.pdf">Build drawings (PDF)</a></p></li>
 <li><a href="stick-frame/"><img src="stick-frame/preview.jpg" alt="Cabin with a shingled steep roof and a wide upper room on a smaller base, built from studs and plywood"></a>
 <h2><a href="stick-frame/">Stick-framed cabin</a></h2>
 <p>The timber cabin's shape built the usual US way, with 2x studs, joists and rafters, plywood walls and a shingle roof.</p>
+<p class="cost" data-cost="stick-frame"></p>
 <p class="links"><a href="stick-frame/">Open the 3D model</a><a href="stick-frame/files/stick-frame-build-drawings-full-base.pdf">Build drawings, full-height base (PDF)</a><a href="stick-frame/files/stick-frame-build-drawings-low-base.pdf">Build drawings, low base (PDF)</a></p></li>
 <li><a href="lookout/"><img src="lookout/preview.jpg" alt="Square fire lookout cabin with windows on all four sides and raised shutters, on short braced legs"></a>
 <h2><a href="lookout/">Fire lookout</a></h2>
 <p>The Forest Service's 14 x 14 ft L-4 lookout cab from 1936, with glass on all four sides and swing-up shutters, on braced legs with the floor just under 6 ft.</p>
+<p class="cost" data-cost="lookout"></p>
 <p class="links"><a href="lookout/">Open the 3D model</a><a href="lookout/files/lookout-build-drawings.pdf">Build drawings (PDF)</a></p></li>
 <li><a href="log-cabin/"><img src="log-cabin/preview.jpg" alt="Small round-log cabin with notched corners and a low sod roof"></a>
 <h2><a href="log-cabin/">Log cabin</a></h2>
 <p>A one-room round-log cabin inspired by Dick Proenneke's at Twin Lakes, Alaska, with saddle-notched corners, a sod roof and an optional stone fireplace.</p>
+<p class="cost" data-cost="log-cabin"></p>
 <p class="links"><a href="log-cabin/">Open the 3D model</a><a href="log-cabin/files/log-cabin-build-plans.pdf">Build drawings (PDF)</a></p></li>
 <li><a href="dovetail-cabin/"><img src="dovetail-cabin/preview.jpg" alt="Small cabin of squared timbers with dovetailed corners"></a>
 <h2><a href="dovetail-cabin/">Dovetail cabin</a></h2>
 <p>A one-room cabin of bought 4x8 or 6x8 timbers, stacked and locked together with half-dovetail corners, with no logs to fell or drag.</p>
+<p class="cost" data-cost="dovetail-cabin"></p>
 <p class="links"><a href="dovetail-cabin/">Open the 3D model</a><a href="dovetail-cabin/files/dovetail-cabin-build-drawings.pdf">Build drawings (PDF)</a></p></li>
 <li><a href="minka/"><img src="minka/preview.jpg" alt="Small Japanese farmhouse with a very steep thatched roof, plaster and dark board walls, and a side veranda"></a>
 <h2><a href="minka/">Minka</a></h2>
 <p>A Japanese farmhouse in the steep gassho style of Shirakawa-go, with crossing beams left in view, an earth-floored entry, a tatami room and a veranda, all within 193 sq ft.</p>
+<p class="cost" data-cost="minka"></p>
 <p class="links"><a href="minka/">Open the 3D model</a><a href="minka/files/minka-build-drawings.pdf">Build drawings (PDF)</a></p></li>
 </ul>
+<p><a href="prices/">Compare material costs and see the price list</a>. Every design uses the same prices.</p>
 <p>These are concept designs. A structural engineer must review them before anyone orders lumber or builds.</p>
-</main></body></html>
+</main>
+<script type="module">
+import {loadPrices,estimate,usd,round} from './prices/pricing.js';
+const P=await loadPrices();
+for(const p of document.querySelectorAll('[data-cost]')) Promise.all([import(`./${p.dataset.cost}/cabin.js`),import(`./${p.dataset.cost}/costs.js`)]).then(([c,{extras}])=>{ const C=c.build({}), E=estimate(P,c.takeoff(C.members),extras(C)); p.textContent=`Materials: about ${usd(round(E.total))}`; }).catch(console.warn);
+</script></body></html>

@@ -68,6 +68,7 @@ ul{margin:0;padding-left:1.15em;display:grid;gap:8px}
     <div><a class="all" href="../">All designs</a>
 <h1>Cavanaugh stick-framed cabin</h1><p id="sub" style="margin-top:6px"></p></div>
     <div class="facts" id="facts"></div>
+    <p id="costfact"></p>
     <div><div class="lab"><span>Build order</span><span id="stepn"></span></div>
       <input type="range" id="step" min="1" max="13" value="13" aria-label="Build step"><p class="step" id="steptxt"></p></div>
     <div><div class="lab">Pull the layers apart</div><input type="range" id="explode" min="0" max="100" value="0" aria-label="Pull the layers apart"></div>
@@ -104,11 +105,12 @@ ul{margin:0;padding-left:1.15em;display:grid;gap:8px}
   <div class="scroll"><table><thead><tr><th>Size</th><th>Buy</th><th class="n">Pieces cut</th><th class="n wide">Heaviest</th><th class="n">Board feet</th><th class="wide">Used for (cut length in feet)</th></tr></thead><tbody id="lumber"></tbody></table></div>
   <div class="row"><button id="csv">Copy cut list</button><button id="csvdl" hidden>Download cut list (CSV)</button><button id="stl" hidden>Download model (STL, inches)</button><span id="msg" role="status"></span></div>
   <div><h2 style="font-size:28px;margin:12px 0 8px">Build drawings</h2><p>Printable step-by-step sheets, 11 x 17 in. There is one set for each base height. The cabin above the base is the same in both. They are concept drawings, so have a structural engineer review them before you build.</p>
-  <ul><li><a href="files/stick-frame-build-drawings-full-base.pdf">Build drawings, full-height base (PDF, 28 sheets)</a>. Floor about 9 ft 2 in up.</li>
-  <li><a href="files/stick-frame-build-drawings-low-base.pdf">Build drawings, low base (PDF, 28 sheets)</a>. Floor just under 6 ft up.</li></ul></div>
+  <ul><li><a href="files/stick-frame-build-drawings-full-base.pdf">Build drawings, full-height base (PDF, 29 sheets)</a>. Floor about 9 ft 2 in up.</li>
+  <li><a href="files/stick-frame-build-drawings-low-base.pdf">Build drawings, low base (PDF, 29 sheets)</a>. Floor just under 6 ft up.</li></ul></div>
   <div><h2 style="font-size:28px;margin:12px 0 8px">Cutting plan</h2><p>How each length you buy gets cut. Hatching is offcut. Boards and 2x2s are left out because you cut those to fit as you go. The Cut sheet view at the top shows every piece, boards included.</p></div><div id="patterns"></div>
   <div><h3 style="margin-bottom:10px">Also needed</h3><ul id="other"></ul></div>
 </div></section>
+<section class="band" id="costs"></section>
 <section class="band"><div class="in"><h2>How it differs from the timber cabin</h2><div class="two"><ul>
   <li><b>Same shape.</b> The same 12 x 16 ft upper room, porch, stair and steep roof over a smaller 8 x 12 ft base.</li>
   <li><b>Studs and plywood do the work.</b> Walls are 2x4 above and 2x6 below, 16 in apart. Plywood stops them racking, where the timber cabin uses posts and X-braces.</li>
