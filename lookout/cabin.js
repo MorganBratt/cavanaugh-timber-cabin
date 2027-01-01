@@ -9,7 +9,7 @@ export const ACTUAL = { // nominal size -> actual inches
 const I = 1/12, PCF = 34; // assumed wood density, lb per cubic foot
 
 export const LAYERS = [
-  {id:'footing', who:'You', name:'Nine concrete piers', step:'Dig nine holes past the 12 in frost line. Pour a 24 in square pad in each, then a 12 in round pier with a steel post base set in the top. It is a few dozen bags you can mix yourself.'},
+  {id:'footing', who:'You', name:'Nine concrete piers', step:'Dig nine holes below the 12 in frost line. Pour a 24 in square pad in each, then a 12 in round pier with a steel post base on top.'},
   {id:'legs', who:'You and helpers', name:'Legs', step:'Stand four 6x6 corner posts that run unbroken from the piers to the roof, and five short posts between them. Prop them plumb.'},
   {id:'girders', who:'You and helpers', name:'Girders', step:'Set doubled 2x10s between the corner posts and over the short ones. Each end sits on a wood block bolted to the post.'},
   {id:'braces', who:'You', name:'Tower bracing', step:'Bolt a pair of 2x6 braces into an X in each bay, one on the outside of the posts and one on the inside. This goes on before any weight above.'},
