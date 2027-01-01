@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cavanaugh dovetail cabin</title>
+<meta name="claude:search" content="Interactive 3D model of a small cabin built from bought, squared timbers with half-dovetail corners. Step through the build, pull a corner apart to see how it locks, click any timber for its size and weight, and read the cut list, load checks and Skagit County permit notes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--wash:#fafaf5;--ink:#1f2118;--soft:#575a4a;--kemar:#3f4f2a;--deep:#2a361b;--line:#d8d8c8;--gold:#e9a21b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;color-scheme:light;background:var(--wash);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zilla Slab",Rockwell,Georgia,serif;line-height:1.08;margin:0;font-weight:600}
+h1{font-size:32px}h2{font-size:36px;text-wrap:balance}h3{font-size:20px}
+p{margin:0;max-width:68ch}a{color:var(--kemar)}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 372px;height:min(100vh,980px);min-height:640px}
+#stage{position:relative;overflow:hidden;background:#aebcc4}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#views{position:absolute;left:16px;top:16px;display:flex;flex-wrap:wrap;gap:6px;right:16px}
+button{font:600 15px/1.2 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--wash);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--kemar)}
+button[aria-pressed=true]{background:var(--kemar);border-color:var(--kemar);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#pick{position:absolute;left:16px;bottom:16px;max-width:min(340px,calc(100% - 32px));background:var(--wash);padding:12px 16px;border-radius:4px;box-shadow:0 2px 14px #0004}
+#pick.right{left:auto;right:16px;max-width:min(270px,calc(100% - 32px))}
+#pick,#views{z-index:2}#pick b{font:600 20px/1.15 "Zilla Slab",serif;display:block}
+#pick span{display:block;color:var(--soft)}
+.tag[hidden]{display:none}.tag{position:absolute;left:0;top:0;pointer-events:none;background:var(--deep);color:#fff;font:600 14px/1 "Source Sans 3",sans-serif;padding:5px 7px;border-radius:3px;white-space:nowrap}
+#panel{background:var(--wash);border-left:10px solid var(--kemar);padding:20px 20px 28px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+#panel p{color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-block:1px solid var(--line);padding-block:12px}
+.facts b{display:block;font:600 26px/1.1 "Zilla Slab",serif}.facts span{font-size:14px;line-height:1.25;color:var(--soft);display:block}
+fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:700;padding:0;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;width:100%}
+.seg{display:flex}.seg button{flex:1;border-radius:0;margin-left:-1px;padding:8px 4px}.seg button:first-child{border-radius:4px 0 0 4px;margin:0}.seg button:last-child{border-radius:0 4px 4px 0}
+input[type=range]{width:100%;height:32px;accent-color:var(--kemar);margin:0}
+.step{min-height:7.6em}.who{display:block;font-weight:700;color:var(--kemar);margin-top:4px}
+.tag.head{background:none;color:var(--ink);padding:0;font-weight:700}#stage #views button{background:var(--wash)}#stage #views button[aria-pressed=true]{background:var(--kemar)}
+#patterns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:28px 48px;align-items:start}.pat{display:grid;grid-template-columns:86px minmax(0,1fr);gap:2px 10px;align-items:center;margin-top:10px}.pat small{grid-column:2;color:var(--soft);font-size:14px;line-height:1.3}
+.stock{display:flex;height:26px;background:repeating-linear-gradient(135deg,#d0d1c0 0 4px,#e9eadd 4px 8px)}.stock span{background:#a27a56;color:#fff;border-right:2px solid var(--wash);font-size:13px;line-height:26px;text-align:center;overflow:hidden;white-space:nowrap}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+label.c{display:flex;align-items:center;gap:8px;min-height:36px;font-size:15px;line-height:1.2}
+label.c input{width:20px;height:20px;accent-color:var(--kemar);flex:none}
+.band{padding:56px 24px}.in{max-width:1240px;margin:auto;display:grid;gap:24px}
+.dark{background:var(--kemar);color:#fff}.dark a{color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
+.big{display:flex;flex-wrap:wrap;gap:16px 48px}.big b{display:block;font:600 40px/1 "Zilla Slab",serif}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 12px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;vertical-align:top}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td button{min-height:36px;padding:4px 10px;white-space:nowrap}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.meter{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 150px;gap:4px 20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.meter small{font-size:14px;color:var(--soft);display:block}.bar{height:16px;background:#e3e4d6}.bar i{display:block;height:100%;background:var(--kemar)}.bar i.hot{background:var(--gold)}
+ul{margin:0;padding-left:1.15em;display:grid;gap:8px}
+@media(max-width:900px){#app{grid-template-columns:minmax(0,1fr);height:auto}#stage{height:66vh;min-height:420px}#panel{border-left:0;border-top:10px solid var(--kemar)}.two{grid-template-columns:minmax(0,1fr)}.band{padding:40px 16px}h2{font-size:30px}}
+@media(max-width:600px){.meter{grid-template-columns:minmax(0,1fr) auto}.meter .bar{grid-column:1/-1;grid-row:2}#views button{padding:8px 10px;font-size:14px}table{font-size:14px}.wide{display:none}}
+.all{display:inline-block;margin-bottom:6px;font-size:15px;color:var(--kemar)}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<main id="app">
+  <section id="stage" aria-label="3D model">
+    <div id="views" role="group" aria-label="Views"></div>
+    <div id="pick" aria-live="polite"><b>Loading the model</b><span>Drag to turn, scroll to zoom, click a timber for its size.</span></div>
+  </section>
+  <aside id="panel">
+    <div><a class="all" href="../">All designs</a>
+<h1>Cavanaugh dovetail cabin</h1><p id="sub" style="margin-top:6px"></p></div>
+    <div class="facts" id="facts"></div>
+    <div><div class="lab"><span>Build order</span><span id="stepn"></span></div>
+      <input type="range" id="step" min="1" max="13" value="13" aria-label="Build step"><p class="step" id="steptxt"></p></div>
+    <div><div class="lab">Pull the layers apart</div><input type="range" id="explode" min="0" max="100" value="0" aria-label="Pull the layers apart"></div>
+    <fieldset><legend>Wall timbers</legend><div class="seg" data-k="wall"><button data-v="4">4x8, lighter</button><button data-v="6">6x8, stouter</button></div></fieldset>
+    <fieldset><legend>Roof covering</legend><div class="seg" data-k="metal"><button data-v="1">Metal</button><button data-v="0">Cedar shakes</button></div></fieldset>
+    <fieldset><legend>Show</legend><div class="checks" id="layers"></div></fieldset>
+  </aside>
+</main>
+<section class="band"><div class="in">
+  <h2>Why timbers instead of logs</h2>
+  <div class="two">
+    <ul>
+      <li><b>Lighter.</b> The heaviest timber you raise up the wall is about <span id="hv"></span> lb, and the average is <span id="avg"></span> lb. The two treated ones at the bottom are about <span id="first"></span> lb each, but they only go onto the piers. Of <span id="ntim"></span> wall timbers, <span id="nfull"></span> are longer than 15 ft.</li>
+      <li><b>Nothing to fell.</b> All the wood arrives by truck, already square. Each stick can be carried in by hand, so the site only needs a path, a clearing the size of the cabin and ten small holes.</li>
+      <li><b>No scribing.</b> Every course is the same height, so one pattern marks every corner.</li>
+    </ul>
+    <ul>
+      <li><b>How the corner works.</b> The top of each tail slopes down toward the outside, 1 in 4, so water runs out. The timber above is cut to match, which makes its tip deeper than its neck. Once weight sits on it, neither timber can slide out.</li>
+      <li><b>No heavy ridge.</b> The ridge is four 2x12s lifted one at a time and bolted together in place. Round-log roofs need one huge log for the same job.</li>
+      <li><b>Where to buy.</b> Ask for Douglas fir, No. 2 or better, free of heart if they can, as dry as they have. The <a href="https://forestry.wsu.edu/sawmill">WSU sawmill directory</a> lists small mills, including <a href="https://forestry.wsu.edu/sawmill/fritch-forest-products-inc-eric-fritch/">one in Snohomish</a> that cuts Douglas fir and cedar. Ask for a price and delivery before settling on a size.</li>
+    </ul>
+  </div>
+</div></section>
+<section class="band dark"><div class="in">
+  <h2>How it fits the county's 200 sq ft allowance</h2>
+  <div class="two">
+    <ul>
+      <li>The county exempts one-story detached buildings of 200 sq ft or less. This one is 11 ft 9 in x 15 ft 9 in, or <b id="gross"></b> sq ft to the outside of the timbers.</li>
+      <li>The dovetail tails stick out 1 1/2 in past each corner. A box drawn around their tips is still only <b id="crown"></b> sq ft. That size also lets the 12 and 16 ft wall timbers come straight out of stock lengths. Ask for them a couple of inches over, so you can square both ends.</li>
+      <li>The roof covers <b id="roofplan"></b> sq ft. Ask whether the county counts overhangs.</li>
+      <li>It is plainly one story. The floor is <b id="floorh"></b> off the ground, with no loft.</li>
+    </ul>
+    <ul>
+      <li>The building may not be used for sleeping.</li>
+      <li>No heating unless the shell meets the energy code, which bare timber walls are unlikely to do. No plumbing unless the water source is approved.</li>
+      <li>It still has to meet zoning setbacks, stay out of critical areas and floodways, and be built to code for snow, wind and earthquake.</li>
+      <li>Get a written answer from Planning and Development Services, 360-416-1320, before you order timber.</li>
+    </ul>
+  </div>
+  <p>Sources: <a href="https://classic.skagitcountywa.gov/PlanningAndPermit/Documents/2023BuildingCode/SIGNED_BuildingCodeOrdinance_06272023.pdf">2023 county building code ordinance</a> and <a href="https://classic.skagitcountywa.gov/PlanningandPermit/Documents/forms/Building/Construction%20Exempt%20from%20Building%20Permit.pdf">county list of exempt construction</a>, read 31 December 2026.</p>
+</div></section>
+<section class="band"><div class="in">
+  <h2>Timbers and materials</h2>
+  <div class="big" id="totals"></div>
+  <p>Sizes are planed lumber, so a 4x8 is really 3 1/2 x 7 1/4 in and a 6x8 is 5 1/2 x 7 1/2 in. Pieces are packed into even lengths with saw cuts allowed for. Buy two or three spare wall timbers, because some will twist. Weights assume unseasoned timber at 41 lb per cubic foot, from a <a href="https://www.engineeringtoolbox.com/green-kiln-dried-pressure-treated-lumber-weights-d_1860.html">lumber weight table</a>. Press a size to find it in the model.</p>
+  <div class="scroll"><table><thead><tr><th>Size</th><th>Buy</th><th class="n">Pieces cut</th><th class="n wide">Heaviest</th><th class="n">Board feet</th><th class="wide">Used for (cut length in feet)</th></tr></thead><tbody id="lumber"></tbody></table></div>
+  <div class="row"><button id="csv">Copy cut list</button><button id="csvdl" hidden>Download cut list (CSV)</button><button id="stl" hidden>Download model (STL, inches)</button><span id="msg" role="status"></span></div>
+  <div><h2 style="font-size:28px;margin:12px 0 8px">Cutting plan</h2><p>How each length you buy gets cut. Hatching is offcut. Boards are left out because you cut those to fit as you go. The Cut sheet view at the top shows every piece.</p></div><div id="patterns"></div>
+  <div><h3 style="margin-bottom:10px">Also needed</h3><ul id="other"></ul></div>
+</div></section>
+<section class="band"><div class="in"><h2>Choices worth knowing about</h2>
+<div class="two"><ul>
+  <li><b>4x8 or 6x8.</b> The 4x8 is about a third lighter and uses less wood. The 6x8 is stiffer, heavier to tip over and has deeper corners to look at. Both use the same course height and openings, so you can switch and compare.</li>
+  <li><b>Half dovetails, not full ones.</b> The Forest Service's <a href="https://www.fs.usda.gov/eng/pubs/pdfpubs/pdf15232802/Part12-Appendix_E-Pages-259-278.pdf">log building guide</a> calls the half dovetail nearly as secure and easier to cut. Practice one corner on two offcuts first.</li>
+  <li><b>Framed gables.</b> Stacked timbers in the triangles would have no corners to lock them.</li></ul>
+<ul>
+  <li><b>Walls that shrink.</b> The timbers lose a little height as they dry. A <a href="https://www.iccsafe.org/wp-content/uploads/ICC-400-2017-ANSI-PC-Draft-pdf.pdf">2017 draft of the log building standard</a> has a simple allowance of 3/8 in per foot. The gaps here are 3 in over the door and 2 1/2 in over the windows, a bit more than that.</li>
+  <li><b>Stepped top timbers.</b> The top two long timbers reach past the front wall, 1 ft and then 2 ft, and hold up the edge of the roof over the door.</li>
+  <li><b>Chinking.</b> A flat gap is easy to seal and repair, and it hides small differences between timbers.</li></ul></div></div></section>
+<section class="band" style="background:#eff0e5"><div class="in">
+  <h2>First-pass load checks</h2>
+  <p>Each bar shows how much of the allowed limit is used. Loads are 50 psf roof snow and 85 mph wind, which the <a href="https://gis.skagitcountywa.gov/arcgis/rest/services/Planning/SnowLoadZonesWebMap/MapServer/4">county map</a> gives at Lake Cavanaugh. Other sites need their own values. Timber and lumber are taken as No. 2 Douglas fir.</p>
+  <div id="checks"></div>
+  <p>These are simple hand formulas on single members. They leave out the dovetails, most joints, roof uplift, snow drifting, sloping ground and the walls beside the door acting on their own. The roof weighs about <b id="roofw"></b> lb before snow and the timber walls about <b id="wallw"></b> lb once dry. Have a structural engineer review it before anyone builds it, permit or no permit.</p>
+</div></section>
+<script type="module" src="app.js"></script>
+</body></html>
