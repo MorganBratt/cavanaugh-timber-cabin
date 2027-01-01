@@ -104,7 +104,7 @@ export function build(p = {}) {
       add('cover','1x8','Eave board','x',on(g,xe+.005,xe+.005+n1/q,nP-.02,nP+7.25*I-.02),yF,yB,'y',yB-yF,{mat:'dark'}); for(const [a,b] of [[yF-n1,yF-.004],[yB+.004,yB+n1]]) add('cover','1x8','Gable edge board','x',[top(nP-.02),N(g,xe,nP-.02),N(g,xe,nP+7.25*I-.02),top(nP+7.25*I-.02)],a,b,'d',1,{slope:-g*s,mat:'dark'}); }
   // ridge cap, ridge pole on top, and crossed timbers astride it
   const nK=nC+(thatch?.2:.06), nU=nK+3.5*I; for(const g of [-1,1]) add('cover',cv.nom,'Ridge cap','x',[top(nC-.04),N(g,1.15,nC-.04),N(g,1.2,nK),top(nK)],yF-.2,yB+.2,'d',1,{slope:-g*s,mat:cv.mat,sheet:1,vol:.5});
-  const un=6, uy=i=>yF+1.1+i*(yB-yF-2.2)/(un-1); for(let i=0;i<un;i++) for(const g of [-1,1]){ const y=uy(i)+g*1.76*I, x0=-1.35/q, x1=2.5/q; add('cover','4x4','Ridge straddler, crossed','x',[N(g,x0,nK),N(g,x1,nK),N(g,x1,nU),N(g,x0,nU)],y-1.75*I,y+1.75*I,'d',1,{slope:-g*s,mat:'dark'}); }
+  const UX=.55, un=6, uy=i=>yF+1.1+i*(yB-yF-2.2)/(un-1); for(let i=0;i<un;i++) for(const g of [-1,1]){ const y=uy(i)+g*1.76*I, x0=-nU*s/q-UX, x1=2.5/q; add('cover','4x4','Ridge straddler, crossed','x',[N(g,x0,nK),N(g,x1,nK),N(g,x1,nU),N(g,x0,nU)],y-1.75*I,y+1.75*I,'d',1,{slope:-g*s,mat:'dark'}); }
   { const w=1.75*I, zb=zr+nU*q; for(const [a,b] of [[yF-.3,-.25],[-.25,yB+.3]]) add('cover','4x4','Ridge top pole','x',[[0,zb],[w,zb+w*s],[w,zb+w*s+3.5*I],[-w,zb+w*s+3.5*I],[-w,zb+w*s]],a,b,'y',b-a,{mat:'dark'}); }
 
   // ---- wall panels, set back between the posts. sg: outward
@@ -142,7 +142,7 @@ export function build(p = {}) {
 
   M.forEach(m=>{ if(m.fix||m.axis[0]!=='d'||m.sheet) return; const g=Math.hypot(1,m.slope), v=m.pts.map(([u,z])=>(u+z*m.slope)/g); m.len=Math.max(...v)-Math.min(...v); });
   const sum=f=>M.filter(f).reduce((a,m)=>a+m.vol,0), xE=xe+nC*s/q, W=2*xo, L=2*yo;
-  const D={W,L,X,Y,xo,yo,h,F,zs,zS,zk,zH,zT,zN,zr,xe,xE,yF,yB,s,q,pitch,thatch,ys,pu,rs,js,N,sd,nP,nK,nU,lash,hearth,shoji,door,dm,xv,xd,PW,deg:Math.atan(s)*180/Math.PI,peak:zr+nU*q+1.75*I*s+3.5*I,cap:zr+nK*q,eave:zr-s*xe+nP/q,gross:W*L,inside:W*L-(Y-dm)*(-xv+X-6+h),room:(fx1-fx0)*(fy1-fy0),veranda:(X+xv)*(Y-dm-h),domaA:(2*X-2*h)*(dm+Y-h),roofPlan:2*xE*(yB-yF),roofA,plyA,plasA,concrete:sum(m=>m.nom==='Concrete'),npier:piers.length,nstone:piers.length+small.length,foot};
+  const D={W,L,X,Y,xo,yo,h,F,zs,zS,zk,zH,zT,zN,zr,xe,xE,yF,yB,s,q,pitch,thatch,ys,pu,rs,js,N,sd,nP,nK,nU,lash,hearth,shoji,door,dm,xv,xd,PW,deg:Math.atan(s)*180/Math.PI,peak:zr+nU*q+UX*s,cap:zr+nK*q,eave:zr-s*xe+nP/q,gross:W*L,inside:W*L-(Y-dm)*(-xv+X-6+h),room:(fx1-fx0)*(fy1-fy0),veranda:(X+xv)*(Y-dm-h),domaA:(2*X-2*h)*(dm+Y-h),roofPlan:2*xE*(yB-yF),roofA,plyA,plasA,concrete:sum(m=>m.nom==='Concrete'),npier:piers.length,nstone:piers.length+small.length,foot};
   return {members:M,wins,D};
 }
 
