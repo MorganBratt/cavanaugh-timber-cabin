@@ -11,6 +11,7 @@ Each design has its own folder and its own page. Folders share no files except t
 - `log-cabin/`: a round-log cabin inspired by Dick Proenneke's, laid out the same way.
 - `dovetail-cabin/`: a cabin of stacked, squared timbers with half-dovetail corners, laid out the same way.
 - `minka/`: a gassho-style Japanese farmhouse in lumberyard sizes, laid out the same way.
+- `hobbit/`: the hobbit-inspired cabin with a round front and a curved living roof, laid out the same way.
 
 - `prices/`: the one shared part. `prices.csv` is the price list for every design, `pricing.js` does the sums and `index.html` compares the designs.
 

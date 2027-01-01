@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cavanaugh hobbit-inspired cabin</title>
+<meta name="description" content="Interactive 3D model of a small hobbit-inspired cabin with round windows, a curved living roof, and a choice of an ordinary door in a round surround or a true round door.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--wash:#fbfaf8;--ink:#241613;--soft:#65514b;--kemar:#2f5a35;--deep:#1f3d25;--line:#dcd3ce;--gold:#e9a21b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;color-scheme:light;background:var(--wash);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zilla Slab",Rockwell,Georgia,serif;line-height:1.08;margin:0;font-weight:600}
+h1{font-size:32px}h2{font-size:36px;text-wrap:balance}h3{font-size:20px}
+p{margin:0;max-width:68ch}a{color:var(--kemar)}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 372px;height:min(100vh,980px);min-height:640px}
+#stage{position:relative;overflow:hidden;background:#aebcc4}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#views{position:absolute;left:16px;top:16px;display:flex;flex-wrap:wrap;gap:6px;right:16px}
+button{font:600 15px/1.2 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--wash);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--kemar)}
+button[aria-pressed=true]{background:var(--kemar);border-color:var(--kemar);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#pick{position:absolute;left:16px;bottom:16px;max-width:min(340px,calc(100% - 32px));background:var(--wash);padding:12px 16px;border-radius:4px;box-shadow:0 2px 14px #0004}
+#pick.right{left:auto;right:16px;max-width:min(270px,calc(100% - 32px))}
+#pick,#views{z-index:2}#pick b{font:600 20px/1.15 "Zilla Slab",serif;display:block}
+#pick span{display:block;color:var(--soft)}
+.tag[hidden]{display:none}.tag{position:absolute;left:0;top:0;pointer-events:none;background:var(--deep);color:#fff;font:600 14px/1 "Source Sans 3",sans-serif;padding:5px 7px;border-radius:3px;white-space:nowrap}
+#panel{background:var(--wash);border-left:10px solid var(--kemar);padding:20px 20px 28px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+#panel p{color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-block:1px solid var(--line);padding-block:12px}
+.facts b{display:block;font:600 26px/1.1 "Zilla Slab",serif}.facts span{font-size:14px;line-height:1.25;color:var(--soft);display:block}
+fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:700;padding:0;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;width:100%}
+.seg{display:flex}.seg button{flex:1;border-radius:0;margin-left:-1px;padding:8px 4px}.seg button:first-child{border-radius:4px 0 0 4px;margin:0}.seg button:last-child{border-radius:0 4px 4px 0}
+input[type=range]{width:100%;height:32px;accent-color:var(--kemar);margin:0}
+.step{min-height:7.6em}.who{display:block;font-weight:700;color:var(--kemar);margin-top:4px}
+.tag.head{background:none;color:var(--ink);padding:0;font-weight:700}#stage #views button{background:var(--wash)}#stage #views button[aria-pressed=true]{background:var(--kemar)}
+#patterns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:28px 48px;align-items:start}.pat{display:grid;grid-template-columns:86px minmax(0,1fr);gap:2px 10px;align-items:center;margin-top:10px}.pat small{grid-column:2;color:var(--soft);font-size:14px;line-height:1.3}
+.stock{display:flex;height:26px;background:repeating-linear-gradient(135deg,#d9cfc9 0 4px,#eee7e3 4px 8px)}.stock span{background:#a27a56;color:#fff;border-right:2px solid var(--wash);font-size:13px;line-height:26px;text-align:center;overflow:hidden;white-space:nowrap}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+label.c{display:flex;align-items:center;gap:8px;min-height:36px;font-size:15px;line-height:1.2}
+label.c input{width:20px;height:20px;accent-color:var(--kemar);flex:none}
+.band{padding:56px 24px}.in{max-width:1240px;margin:auto;display:grid;gap:24px}
+.dark{background:var(--kemar);color:#fff}.dark a{color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
+.big{display:flex;flex-wrap:wrap;gap:16px 48px}.big b{display:block;font:600 40px/1 "Zilla Slab",serif}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 12px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;vertical-align:top}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td button{min-height:36px;padding:4px 10px;white-space:nowrap}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.meter{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 150px;gap:4px 20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.meter small{font-size:14px;color:var(--soft);display:block}.bar{height:16px;background:#e1e6d9}.bar i{display:block;height:100%;background:var(--kemar)}.bar i.hot{background:var(--gold)}
+ul{margin:0;padding-left:1.15em;display:grid;gap:8px}
+@media(max-width:900px){#app{grid-template-columns:minmax(0,1fr);height:auto}#stage{height:66vh;min-height:420px}#panel{border-left:0;border-top:10px solid var(--kemar)}.two{grid-template-columns:minmax(0,1fr)}.band{padding:40px 16px}h2{font-size:30px}}
+@media(max-width:600px){.meter{grid-template-columns:minmax(0,1fr) auto}.meter .bar{grid-column:1/-1;grid-row:2}#views button{padding:8px 10px;font-size:14px}table{font-size:14px}.wide{display:none}}
+.all{display:inline-block;margin-bottom:6px;font-size:15px;color:var(--kemar)}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<main id="app">
+  <section id="stage" aria-label="3D model">
+    <div id="views" role="group" aria-label="Views"></div>
+    <div id="pick" aria-live="polite"><b>Loading the model</b><span>Drag to turn, scroll to zoom, click a stick for its size.</span></div>
+  </section>
+  <aside id="panel">
+    <div><a class="all" href="../">All designs</a>
+<h1>Cavanaugh hobbit-inspired cabin</h1><p id="sub" style="margin-top:6px"></p></div>
+    <div class="facts" id="facts"></div>
+    <p id="costfact"></p>
+    <div><div class="lab"><span>Build order</span><span id="stepn"></span></div>
+      <input type="range" id="step" min="1" max="12" value="12" aria-label="Build step"><p class="step" id="steptxt"></p></div>
+    <div><div class="lab">Pull the layers apart</div><input type="range" id="explode" min="0" max="100" value="0" aria-label="Pull the layers apart"></div>
+    <fieldset><legend>Front door</legend><div class="seg" data-k="round"><button data-v="0">Easy: round surround</button><button data-v="1">True round door</button></div></fieldset>
+    <fieldset><legend>Roof</legend><div class="seg" data-k="live"><button data-v="1">Living roof</button><button data-v="0">Green roll roofing</button></div></fieldset>
+    <fieldset><legend>Swing the door</legend><div class="seg" data-k="open"><button data-v="0">Shut</button><button data-v="1">Open</button></div></fieldset>
+    <fieldset><legend>Show</legend><div class="checks" id="layers"></div></fieldset>
+  </aside>
+</main>
+<section class="band"><div class="in">
+  <h2>Two ways to get a round front door</h2>
+  <p><span id="doornow"></span> Use the Front door switch to compare them.</p>
+  <div class="two">
+    <div><h3 style="margin-bottom:8px">Easy: an ordinary door that looks round</h3><ul>
+      <li>An ordinary 36 x 80 in door sits inside a ring 8 ft 6 in across.</li>
+      <li>Outside, boards on both sides are painted the same green as the door, so the whole circle reads as one big round door.</li>
+      <li>Inside, the same circle is a built-in bookcase.</li>
+      <li>The door itself seals, locks and hangs like any other. The round parts are trim, so small mistakes don't matter. The little round window and strap hinges on it are add-ons for looks.</li></ul></div>
+    <div><h3 style="margin-bottom:8px">True round door: a weekend or two more</h3><ul>
+      <li><b>One jig cuts everything.</b> Screw a router to a strip of plywood and pivot it on a nail. The same jig, set to different lengths, cuts the door, its frame and every window ring.</li>
+      <li><b>Plywood, not planks.</b> Two discs of 3/4 in plywood, glued with their joints crossed, stay flat and round. Solid boards shrink across the grain and go oval.</li>
+      <li><b>Hinges on one straight line.</b> Long straps reach past the curved edge to pins on a straight post, so all three pins line up.</li>
+      <li><b>Seal on the face.</b> The door closes from inside against a ring with a rubber bulb seal, so the round edge only needs a loose 3/16 in gap.</li>
+      <li><b>Flat at the bottom.</b> That gives a normal sill instead of a curved lip to step over. The door is 6 ft 6 in across. The way through is about 6 ft high in the middle and lower at the sides, so taller adults duck.</li></ul></div>
+  </div>
+</div></section>
+<section class="band" style="background:#edf0e6"><div class="in">
+  <h2>Will a living roof survive Northwest rain?</h2>
+  <p>Yes. Rain is not what ends these roofs. Seams, weight, steep edges and dry summers are the things to design for.</p>
+  <div class="two">
+    <ul>
+      <li><b>Leaks.</b> The roof is small enough for one sheet of rubber with no seams. Flood-test it with a hose before any soil goes up.</li>
+      <li><b>Weight.</b> We allow 35 lb per sq ft soaked, which is close to five tons over this roof. That goes on top of 50 lb per sq ft of snow. The frame here is sized for both.</li>
+      <li><b>Earthquakes.</b> A heavy roof pushes harder on the walls below. The load checks include the wet soil.</li>
+    </ul>
+    <ul>
+      <li><b>Sliding.</b> The roof steepens to about 33 degrees at the eaves. Oregon State's guide calls for added reinforcement above 20 degrees, so a ladder of 2x2s hangs over the top and holds the soil without a single nail through the rubber.</li>
+      <li><b>Dry summers and shade.</b> Under trees, moss, sedge and sword or licorice fern suit it better than lawn. Plan to water it in dry spells for the first two summers.</li>
+      <li><b>Care.</b> Clear needles and tree seedlings once or twice a year and keep the eave drains open.</li>
+    </ul>
+  </div>
+  <p>The lighter choice is green mineral-faced roll roofing on the same curve. It weighs about a seventeenth as much and can go on first. If you might add soil later, build the frame as drawn for the living roof from the start. Source: <a href="https://extension.oregonstate.edu/sites/default/files/documents/em9202.pdf">Oregon State University Extension, vegetated roofs</a>, which gives a typical maximum of 35 lb per sq ft before snow, 4 in of soil as best for plants in Portland and King County tests, and a 40 degree upper limit on slope.</p>
+</div></section>
+<section class="band dark"><div class="in">
+  <h2>How it fits the county's 200 sq ft allowance</h2>
+  <div class="two">
+    <ul>
+      <li>The county exempts one-story detached buildings of 200 sq ft or less. This one is <b id="gross"></b> sq ft measured to the outside of the siding.</li>
+      <li>It is plainly one story. The floor is only <b id="floorh"></b> off the ground and there is no loft.</li>
+      <li>The building may not be used for sleeping.</li>
+      <li>No plumbing unless the water source is approved, and no heating unless the shell meets the energy code.</li>
+    </ul>
+    <ul>
+      <li>The roof covers <b id="roofplan"></b> sq ft of ground. The published rule does not say whether eaves count toward the 200, so ask.</li>
+      <li>It still has to meet zoning setbacks and stay out of critical areas, their buffers and floodways.</li>
+      <li>The exemption covers the permit, not the building code. It still has to be built to code for snow, wind and earthquake.</li>
+      <li>Get a written answer from Planning and Development Services, 360-416-1320, before buying lumber.</li>
+    </ul>
+  </div>
+  <p>Sources: <a href="https://classic.skagitcountywa.gov/PlanningAndPermit/Documents/2023BuildingCode/SIGNED_BuildingCodeOrdinance_06272023.pdf">2023 county building code ordinance</a> and the <a href="https://classic.skagitcountywa.gov/PlanningandPermit/Documents/forms/Building/Construction%20Exempt%20from%20Building%20Permit.pdf">county list of exempt construction</a>, read 31 December 2026.</p>
+</div></section>
+<section class="band"><div class="in">
+  <h2>Lumber and materials</h2>
+  <div class="big" id="totals"></div>
+  <p>Pieces are packed into standard even lengths with saw cuts allowed for. Add about 10% to boards for defects and offcuts. Press a size to find it in the model.</p>
+  <div class="scroll"><table><thead><tr><th>Size</th><th>Buy</th><th class="n">Pieces cut</th><th class="n wide">Heaviest</th><th class="n">Board feet</th><th class="wide">Used for (cut length in feet)</th></tr></thead><tbody id="lumber"></tbody></table></div>
+  <div class="row"><button id="csv">Copy cut list</button><button id="csvdl" hidden>Download cut list (CSV)</button><button id="stl" hidden>Download model (STL, inches)</button><span id="msg" role="status"></span></div>
+  <div><h2 style="font-size:28px;margin:12px 0 8px">Build drawings</h2><p>Printable step-by-step sheets, 11 x 17 in, with both front doors and both roofs. They are concept drawings, so have a structural engineer review them before you build.</p>
+  <ul><li><a href="files/hobbit-build-drawings.pdf">Build drawings (PDF, 28 sheets)</a></li></ul></div>
+  <div><h2 style="font-size:28px;margin:12px 0 8px">Cutting plan</h2><p>How each length you buy gets cut. Hatching is offcut. Boards and 2x2s are left out because you cut those to fit as you go. The Cut sheet view at the top shows every piece, boards included.</p></div><div id="patterns"></div>
+  <div><h3 style="margin-bottom:10px">Also needed</h3><ul id="other"></ul></div>
+</div></section>
+<section class="band" id="costs"></section>
+<section class="band"><div class="in"><h2>Tricks that keep it buildable</h2><div class="two"><ul>
+  <li><b>The curve is sawn, not bent.</b> Each rib is an ordinary 8 ft 2x12 with a curve cut along the top. The bottom stays straight.</li>
+  <li><b>The roof doesn't push outward.</b> A ridge beam on a middle post holds up the top of the ribs, so there are no ties across the room.</li>
+  <li><b>Plywood bends the easy way.</b> The roof curve is gentle, a 13 ft radius. Test one sheet of your plywood before you buy the rest.</li></ul><ul>
+  <li><b>Round windows are square.</b> A stock window sits behind a plywood ring, so nothing has to be custom glass.</li>
+  <li><b>Earth stays off the walls.</b> The building is not buried. Soil against wood walls rots them here. Low eaves and planting give the look.</li>
+  <li><b>Gentle on trees.</b> It stands on 17 small pads, which can shift a little to miss big roots.</li></ul></div></div></section>
+<section class="band" style="background:#edf0e6"><div class="in">
+  <h2>First-pass load checks</h2>
+  <p>Each bar shows how much of the allowed limit is used. Loads are 50 psf roof snow and 85 mph wind, which the <a href="https://gis.skagitcountywa.gov/arcgis/rest/services/Planning/SnowLoadZonesWebMap/MapServer/4">county map</a> gives at Lake Cavanaugh. Other sites need their own values. Lumber is Douglas fir, No. 2 grade, the usual lumberyard framing grade.</p>
+  <div id="checks"></div>
+  <p>These are simple hand formulas on single members. They leave out most joints, hangers and straps, drifting snow and sloping ground. With the true round door and the living roof together, the narrow walls beside the door are close to their earthquake limit. A structural engineer needs to check this design before anyone builds it or stands under it, permit or no permit.</p>
+</div></section>
+<script type="module" src="app.js"></script>
+</body></html>

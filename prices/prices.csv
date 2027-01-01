@@ -97,3 +97,5 @@ capstone,Finish and site,"Flat stone, 12 to 16 in across",each,30,0,Estimate,,,2
 step,Finish and site,Stone step,each,120,0,Estimate,,,2027-01-01
 tatami,Finish and site,Tatami mat,each,250,0,Estimate,,,2027-01-01
 fireplace,Finish and site,"Stone, mortar, firebrick and flue for the fireplace",ton,400,0,Estimate,,,2027-01-01
+rollroof,Roofing,"Self-sticking roll roofing, base and green cap sheets",sq ft,2.2,10,Estimate,,,2027-01-01
+roundhinge,Hardware,Long strap hinge with a bolt-on pin,each,90,5,Estimate,,For a homemade round door. A blacksmith would charge more,2027-01-01
