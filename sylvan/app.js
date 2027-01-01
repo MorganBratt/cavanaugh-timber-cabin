@@ -7,7 +7,7 @@ import {sheets,floorPly,curvePly,roofPly,glueGal} from './costs.js';
 const $=i=>document.getElementById(i), stage=$('stage'), fmt=n=>Math.round(n).toLocaleString('en-US');
 const ftin=f=>{let i=Math.round(f*12*4)/4;const a=Math.floor(i/12);i-=a*12;const w=Math.floor(i),r={0:'',.25:' 1/4',.5:' 1/2',.75:' 3/4'}[i-w];return ((a?a+' ft ':'')+((w||r||!a)?`${w||!r?w:''}${r}`.trim()+' in':'')).trim();};
 const SIZE_COLOR={'2x12':'#b3261e','2x12 treated':'#e0701a','2x10':'#c2387e','2x8':'#8a5bd1','2x6':'#1f6fb2','6x8 treated':'#1d8a7a','2x4':'#5bb0c9','4x6':'#4f5bd5','6x6':'#7b3f98','6x6 treated':'#3f9a55','1x8':'#6f5a4c','1x8 cedar':'#d9704a','1x6':'#a08a78','1x4':'#d9a800','1x3':'#c9b48a'};
-const st={sweep:1,cedar:0,eve:0,open:0,step:12,explode:0,view:'finished',on:{ground:true,dims:false,person:true,bySize:false},find:null}; let LAYERS=layersFor(st); const ALL=LAYERS.length;
+const st={sweep:1,cedar:0,back:1,eve:0,open:0,step:12,explode:0,view:'finished',on:{ground:true,dims:false,person:true,bySize:false},find:null}; let LAYERS=layersFor(st); const ALL=LAYERS.length;
 
 // ---- renderer and scene
 const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:false});
@@ -34,13 +34,13 @@ function woodTex(){ const c=document.createElement('canvas'); c.width=1024;c.hei
   for(let i=0;i<26;i++){ x.strokeStyle='rgba(40,28,20,.35)'; x.lineWidth=.8; const kx=rnd()*900,ky=rnd()*256; x.beginPath(); x.moveTo(kx,ky); x.lineTo(kx+40+rnd()*150,ky+rnd()*3); x.stroke(); }
   const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t; }
 const wood=woodTex();
-const MAT={}; for(const [k,rough] of Object.entries({timber:.78,treated:.85,stud:.9,ply:.9,siding:.9,trim:.8,door:.65,shelf:.75,trunk:.85,sweep:.6,siding2:.9,shake:.95})) MAT[k]=new THREE.MeshStandardMaterial({map:wood,bumpMap:wood,bumpScale:.7,vertexColors:true,roughness:rough});
+const MAT={}; for(const [k,rough] of Object.entries({timber:.78,treated:.85,stud:.9,ply:.9,siding:.9,trim:.8,door:.65,gable:.85,gable2:.85,gem:.7,shelf:.75,trunk:.85,sweep:.6,siding2:.9,shake:.95})) MAT[k]=new THREE.MeshStandardMaterial({map:wood,bumpMap:wood,bumpScale:.7,vertexColors:true,roughness:rough});
 for(const [k,o] of Object.entries({shingle:{roughness:.95},metal:{roughness:.42,metalness:.35},iron:{roughness:.5,metalness:.6},band:{roughness:.5,metalness:.2},stone:{roughness:1}})) MAT[k]=new THREE.MeshStandardMaterial({vertexColors:true,...o});
 MAT.concrete=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1});
 const plain=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8});
 const hot=new THREE.MeshStandardMaterial({color:'#f0a515',emissive:'#a85c00',emissiveIntensity:.5,roughness:.6,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
 const ghost=new THREE.MeshStandardMaterial({color:'#e8e2dc',transparent:true,opacity:.13,depthWrite:false,roughness:1});
-const TINT={timber:'#a9774a',treated:'#8d8f63',stud:'#dcbf94',ply:'#cfa970',siding:'#6d6349',siding2:'#574e3a',trim:'#7d93a8',door:'#4a3a63',trunk:'#74503f',shelf:'#8a5433',shingle:'#56365f',shake:'#6b4470',sweep:'#8ea6ba',metal:'#9fb6c9',iron:'#3a3634',band:'#4a1519',stone:'#8f8b84',concrete:'#a5a39d'};
+const TINT={timber:'#a9774a',gable:'#8a5a42',gable2:'#654334',gem:'#97322c',treated:'#8d8f63',stud:'#dcbf94',ply:'#cfa970',siding:'#6d6349',siding2:'#574e3a',trim:'#7d93a8',door:'#4a3a63',trunk:'#74503f',shelf:'#8a5433',shingle:'#56365f',shake:'#6b4470',sweep:'#8ea6ba',metal:'#9fb6c9',iron:'#3a3634',band:'#4a1519',stone:'#8f8b84',concrete:'#a5a39d'};
 
 // Prism with grain running along the member, darker or lighter end grain, slight colour change per piece.
 const HEX=[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]; // faces of an eight-cornered block
@@ -65,7 +65,7 @@ const hill=(x,y)=>{ const r=Math.hypot(x,y); return r<26?0:Math.pow(Math.min(r-2
 { const g=new THREE.PlaneGeometry(520,520,130,130), p=g.attributes.position, c=[]; for(let i=0;i<p.count;i++){ const x=p.getX(i),y=p.getY(i); p.setZ(i,hill(x,y)-.02); const k=new THREE.Color('#66733f').lerp(new THREE.Color('#8b8450'),rnd()*.55); c.push(k.r,k.g,k.b); }
   g.setAttribute('color',new THREE.Float32BufferAttribute(c,3)); g.computeVertexNormals(); const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1})); m.receiveShadow=true; ground.add(m);
   const cone=[0,1,2,3,4].map(i=>{const k=new THREE.ConeGeometry(2.7-i*.48,4.6,8,1); k.rotateX(Math.PI/2); k.translate(0,0,4.2+i*2.7); return k;}), tr=new THREE.CylinderGeometry(.25,.4,4,6); tr.rotateX(Math.PI/2); tr.translate(0,0,1.8);
-  const trees=[]; let guard=0; while(trees.length<230&&guard++<4000){ const a=rnd()*Math.PI*2, r=44+Math.pow(rnd(),.8)*150, x=Math.cos(a)*r,y=Math.sin(a)*r; if(y<-20&&Math.abs(x+y*.55)<34) continue; if(y<-8&&r<95) continue; trees.push([x,y]); }
+  const trees=[]; let guard=0; while(trees.length<230&&guard++<4000){ const a=rnd()*Math.PI*2, r=44+Math.pow(rnd(),.8)*150, x=Math.cos(a)*r,y=Math.sin(a)*r; if(y<-20&&Math.abs(x+y*.55)<34) continue; if(y<-8&&r<95) continue; if(y>0&&y<100&&Math.abs(x+y*.2)<14) continue; trees.push([x,y]); }
   const im=new THREE.InstancedMesh(mergeGeometries(cone),new THREE.MeshStandardMaterial({color:'#2f4634',roughness:1,flatShading:true}),trees.length), it=new THREE.InstancedMesh(tr,new THREE.MeshStandardMaterial({color:'#4b3a2e'}),trees.length), o=new THREE.Object3D();
   trees.forEach(([x,y],i)=>{ const s=.9+rnd()*1.2; o.position.set(x,y,hill(x,y)-.3); o.scale.set(s*.85,s*.85,s*(1+rnd()*.5)); o.rotation.z=rnd()*6; o.updateMatrix(); im.setMatrixAt(i,o.matrix); it.setMatrixAt(i,o.matrix); im.setColorAt(i,new THREE.Color().setHSL(.33+rnd()*.05,.22,.42+rnd()*.3)); }); ground.add(im,it); }
 // two hazy ridgelines
@@ -81,7 +81,7 @@ const man=person(); man.position.set(5.2,-15.2,0); man.rotation.z=-.3; scene.add
 
 // ---- cabin
 let C,root,groups={},picks=[],lines=[],dimG,tags=[];
-const cache=()=>build({sweep:+st.sweep,cedar:+st.cedar}); let hinge, hingeG;
+const cache=()=>build({sweep:+st.sweep,cedar:+st.cedar,back:+st.back}); let hinge, hingeG;
 function rebuild(){
   if(root){ scene.remove(root); root.traverse(o=>o.geometry?.dispose()); } if(rocks){ground.remove(rocks);rocks.geometry.dispose();}
   seed=11; LAYERS=layersFor(st); C=cache(); document.querySelectorAll('#layers span[data-n]').forEach(e=>e.textContent=LAYERS.find(l=>l.id===e.dataset.n).name); root=new THREE.Group(); scene.add(root); groups={}; picks=[]; lines=[];
@@ -172,7 +172,7 @@ function dims(){ tags.forEach(t=>t.el.remove()); tags=[]; dimG=new THREE.Group()
   for(const k in sets){ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(sets[k],3)); const l=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:'#4a120f'})); l.userData.k=+k; dimG.add(l); } }
 
 // ---- what is visible
-const VIEWS={finished:{n:'Finished',step:ALL,cam:[-24.5,-38,10.5],t:[-.6,-1.6,8.3]},front:{n:'The door',step:ALL,cam:[-4.2,-33,6],t:[0,-9,7]},sweep:{n:'The sweep',step:ALL,cam:[-27,-9,17.5],t:[0,-1.4,13.2]},frame:{n:'Framing',step:ALL,hide:['sheath','roofdeck','cover','skin','door','step','deck','inside'],cam:[-27,-33,20],t:[-.5,-1,7.9]},
+const VIEWS={finished:{n:'Finished',step:ALL,cam:[-24.5,-38,10.5],t:[-.6,-1.6,8.3]},front:{n:'The door',step:ALL,cam:[-4.2,-33,6],t:[0,-9,7]},back:{n:'The back',step:ALL,cam:[-7,37,7.5],t:[0,4,9]},sweep:{n:'The sweep',step:ALL,cam:[-27,-9,17.5],t:[0,-1.4,13.2]},frame:{n:'Framing',step:ALL,hide:['sheath','roofdeck','cover','skin','door','step','deck','inside'],cam:[-27,-33,20],t:[-.5,-1,7.9]},
   apart:{n:'Pulled apart',step:ALL,ex:60,cam:[-56,-72,42],t:[0,-1,25.5]},inside:{n:'Inside',step:ALL,hide:[],cam:[4.9,3.9,6.3],t:[-3.4,-3.9,6.7],fov:80},up:{n:'Look up',step:ALL,hide:['roofdeck','cover','sweep'],cam:[3.4,4.4,5.2],t:[-.4,-1.5,11.5],fov:78},sheet:{n:'Cut sheet',step:ALL,hide:[],cam:[0,0,100],t:[0,0,0]},plan:{n:'Floor plan',step:ALL,hide:[],cam:[-1,-2.4,46],t:[-1,-2,4],plan:1}};
 let spot=null; const hidden=new Set(), LIFT={footing:0,floor:1,deck:2,step:0,walls:3,posts:3,sheath:3,skin:3,door:3,inside:3,ridge:4.4,rafters:5.2,roofdeck:6.4,cover:7.6,sweep:9}, CUT=new THREE.Plane(new THREE.Vector3(0,0,-1),0);
 function dusk(){ const e=!!st.eve; skyMat.color.set(e?'#3a4468':'#ffffff'); fogC.set(e?'#3c4560':'#b9c5ca'); scene.fog.color.copy(fogC); hemi.intensity=e?1.5:2.5; hemi.color.set(e?'#8fa3d8':'#dfeaf2'); sun.intensity=e?1:3; sun.color.set(e?'#9fb4ee':'#ffe3c2'); fill.intensity=e?.35:.7; glow.forEach(l=>l.intensity=e?34:0); ridgeMats.forEach(([m,c])=>m.color.set(c).multiplyScalar(e?.22:1)); }
@@ -236,7 +236,7 @@ function figures(){ const D=C.D; T=takeoff(C.members); K=checks(C); const bf=T.r
   [`${(D.concrete/27).toFixed(1)} cubic yards of concrete for ${D.pads.length} pads, 9 in thick, each with a short pier and light rebar`,`${D.pads.length} anchor bolts or post bases, and 8 corner hold-downs`,
    `${sheets(C,'Plywood')} sheets of 1/2 in plywood for the walls, ${roofPly(C)} sheets of 3/8 in for the two roof layers, and ${floorPly(C)+curvePly(C)} sheets of 3/4 in: ${floorPly(C)} treated for the floor, and ${curvePly(C)} for the ridge webs, window rings and door arch, all 4 x 8 ft`,
    `${D.cedar?'Cedar shingles and plum stain':'Plum asphalt shingles'} and sticky roof membrane for about ${fmt(D.roofA)} sq ft of roof`,
-   D.sweep?`About ${glueGal(C)} gallons of slow-setting marine epoxy, and about 25 clamps`:'About 60 galvanized 1/2 in bolts for the sawn sweeps and ends',`About ${fmt(Math.ceil(D.capLin))} ft of painted metal cap, 8 1/2 in wide with bent edges, and painted ridge flashing`,`${D.nBr} galvanized steel brackets for the sweeps, and steel side plates and bands for the 3 upturned ends`,
+   D.sweep?`About ${glueGal(C)} gallons of slow-setting marine epoxy, and about 25 clamps`:'About 60 galvanized 1/2 in bolts for the sawn sweeps and ends',`About ${fmt(Math.ceil(D.capLin))} ft of painted metal, bent to order for the caps${D.back?' and the back wall band':''}, and painted ridge flashing`,`${D.nBr} galvanized steel brackets for the sweeps, and steel side plates and bands for the 3 upturned ends`,
    '6 stock windows with tempered glass: two 24 x 24 in, three 30 x 30 in and one 36 x 36 in, each set behind a round ring','One ready-hung outside door, 36 x 80 in','About 2 tons of flat stone for the post bases and the edge of the cabin',
    'Joist hangers, sloped rafter hangers, rafter ties at every rafter and tail','Nails, screws and bolts, house wrap, flashing tape, paint and stain, gravel. Insulation and interior finish are not included'].forEach(t=>el(ot,'li',t));
   const pt=$('patterns'); pt.textContent=''; T.filter(r=>!isBoard(r.nom)).forEach(r=>{ const sec=el(pt,'section'); el(sec,'h3',r.nom); const seen=new Map(); r.bins.forEach(b=>{ const k=b.size+'|'+b.items.map(i=>i.m.name+i.m.len.toFixed(2)).join('|'); seen.has(k)?seen.get(k).n++:seen.set(k,{b,n:1}); });

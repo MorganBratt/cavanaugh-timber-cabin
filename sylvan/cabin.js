@@ -2,7 +2,7 @@
 // Units are feet; x runs across the front, y along the ridge, z is up. The door faces -y.
 // Most pieces are prisms: an outline in the (x,z) or (y,z) plane, given a thickness along the other axis. Roof sheets and shingles are
 // eight-cornered blocks (m.hex), because every part of this roof twists a little.
-// Options: sweep = 1 for bent and glued boards, 0 for curves sawn from stacked planks. cedar = 1 for stained cedar shingles, 0 for asphalt.
+// Options: back = 1 for the accented back wall, 0 for plain boards. sweep = 1 for bent and glued boards, 0 for curves sawn from stacked planks. cedar = 1 for stained cedar shingles, 0 for asphalt.
 
 export const ACTUAL = { // nominal size -> actual inches
   '1x3':[.75,2.5],'1x4':[.75,3.5],'1x6':[.75,5.5],'1x8':[.75,7.25],'1x8 cedar':[.75,7.25],'2x4':[1.5,3.5],'2x6':[1.5,5.5],
@@ -11,7 +11,7 @@ export const ACTUAL = { // nominal size -> actual inches
 const I = 1/12, PCF = 34, WET = 45, CEDAR = 24; // assumed wood density, lb per cubic foot: fir, treated, cedar
 export const RS = 19; // radius of the sweep, feet. Both ridges use it, so one form makes both
 
-export const layersFor = ({sweep,cedar}) => [
+export const layersFor = ({sweep,cedar,back=1}) => [
   {id:'footing', who:'You and helpers', name:'Pads', step:'Dig 23 holes past the 12 in frost line. Pour a square pad and a short pier in each. Six of them are for the big posts.'},
   {id:'floor', who:'You and helpers', name:'Sills and joists', step:'Bolt treated 6x8 sills to the piers, then hang treated 2x8 joists between them for the hall, the entry and the bay.'},
   {id:'deck', who:'You', name:'Floor', step:'Glue and screw down 3/4 in treated tongue and groove plywood. Then draw the sweep on it full size. That one line shapes both ridges.'},
@@ -23,7 +23,7 @@ export const layersFor = ({sweep,cedar}) => [
   {id:'roofdeck', who:'You and helpers', name:'Roof plywood', step:'Lay two thin layers of 3/8 in plywood in strips 2 ft wide. Thin strips follow the twist that one thick sheet would fight. Cover it all with sticky membrane.'},
   {id:'cover', who:'You', name:cedar?'Cedar shingles, stained plum':'Plum shingles', step:cedar?'Stain cedar shingles on all sides before they go up, then nail them in rows from the eaves to the ridge.':'Nail dark plum asphalt shingles in rows from the eaves to the ridge.'},
   {id:'sweep', who:'You and helpers', name:'The sweeping ridge timbers', step:sweep?'Bend seven thin cedar boards around a form with glue between them, and let them set. Bolt an upturned end on each tip, then hoist the timber onto steel brackets that hold it clear of the roof.':'Saw short curved pieces from 2x12s and bolt them together in five staggered layers, up on the roof. Nothing is bent and no piece is heavy. Then bolt on the upturned ends.'},
-  {id:'skin', who:'You', name:'Siding, round windows and edge boards', step:'Upright boards on the walls, plywood rings over square stock windows, and sawn curved boards along the roof edges.'},
+  {id:'skin', who:'You', name:'Siding, round windows and edge boards', step:'Upright boards on the walls, plywood rings over square stock windows, and sawn curved boards along the roof edges.'+(back?' The back wall gets a curved band, two braces and slanted boards in the gable.':'')},
   {id:'door', who:'You', name:'Door in a pointed arch', step:'Hang an ordinary 36 x 80 in door. Board around it to match and frame the whole thing with a pointed arch.'},
   {id:'inside', who:'You', name:'Window seat and shelves', step:'Build a seat in the bay, trim the two openings, and hang shelves in the back corners.'},
   {id:'step', who:'You', name:'Front steps', step:'Set flat stones for the steps and spread gravel under the eaves where the roof drips.'}
@@ -33,7 +33,7 @@ export const turn = (m,x,y) => [x,y];
 export const ends = (m,u,z) => [m.fa?m.fa(u,z):m.a, m.fb?m.fb(u,z):m.b];
 
 export function build(p = {}) {
-  const sweep = +(p.sweep ?? 1), cedar = +(p.cedar ?? 0), M = [], wins = [];
+  const sweep = +(p.sweep ?? 1), cedar = +(p.cedar ?? 0), back = +(p.back ?? 1), M = [], wins = [];
   const t=1.5*I, t4=3.5*I, t6=5.5*I, n1=.75*I, PL=.5*I, SD=PL+.75*I, X=6, Y=6, xi=X-t6, yi=Y-t6;
   const dim = n => ACTUAL[n].map(v => v*I);
   const area = P => Math.abs(P.reduce((s,[x,y],i)=>{ const [u,v]=P[(i+1)%P.length]; return s+x*v-u*y; },0)/2);
@@ -159,7 +159,21 @@ export function build(p = {}) {
   const ringP=(pl,f,s,c,z,r0,r1)=>{ const k=8; for(let i=0;i<k;i++){ const r=[], a0=i/k*2*Math.PI+.0006, a1=(i+1)/k*2*Math.PI-.0006; for(let j=0;j<=6;j++){ const a=a0+(a1-a0)*j/6; r.push([c+r1*Math.cos(a),z+r1*Math.sin(a)]); } for(let j=6;j>=0;j--){ const a=a0+(a1-a0)*j/6; r.push([c+r0*Math.cos(a),z+r0*Math.sin(a)]); } ply('skin','Curve plywood','Window ring, two layers of 3/4 in plywood',pl,r,f,f+s*t,'trim'); } };
   const ho=(c,z,w)=>({c,z,r:w.r1-.05}), zTop=(R,y)=>u=>roofTop(R,y)(u)-.0, lo=()=>zc;
   siding('y',X+PL,1,-Y-SD,Y+SD,lo,u=>HR.top(X,u)-.5,sideY.map(c=>ho(c,wz,w30))); for(const k of [-1,1]) siding('y',-X-PL,-1,...(k<0?[-Y-SD,-BW-SD]:[BW+SD,Y+SD]),lo,u=>HR.top(X,u)-.5,[]);
-  siding('x',Y+PL,1,-X-PL,X+PL,lo,zTop(HR,Y),[ho(0,wB,w30)]); // the front of the hall shows only beside and above the entry
+  const bz=wB+w30.r1+.06, bh=8*I, bLo=x=>bz+RS-Math.sqrt(RS*RS-x*x), bUp=x=>bLo(x)+bh; let backD=null;
+  siding('x',Y+PL,1,-X-PL,X+PL,lo,back?x=>Math.min(zTop(HR,Y)(x),bLo(x)-.02):zTop(HR,Y),[ho(0,wB,w30)]); if(back) backWall();
+  // accents on the back wall: a band on the same curve as the ridge, two curved braces, and gable boards that run with the roof
+  function backWall(){ const f=Y+PL, rt=zTop(HR,Y), sm=HR.S(Y).m, q=Math.hypot(1,sm), e=X+PL, xs=(a,b,n=14)=>Array.from({length:n+1},(_,i)=>a+(b-a)*i/n), jt=2.05;
+    for(const [a,b] of [[-e,-jt],[-jt,jt],[jt,e]]){ const u=xs(a+.003,b-.003); add('skin','2x12','Back wall curved band','x',[...u.map(x=>[x,bLo(x)]),...u.slice().reverse().map(x=>[x,Math.min(rt(x),bUp(x))])],f+.04,f+.04+t,'d',1,{slope:(bLo(b)-bLo(a))/(b-a),mat:'trim'}); }
+    { const u=xs(-e,e,24).filter(x=>bUp(x)<rt(x)); add('skin','Metal cap','Drip flashing over the band','x',[...u.map(x=>[x,bUp(x)+.005]),...u.slice().reverse().map(x=>[x,bUp(x)+.02])],f,f+.04+t+.03,'x',2*e,{sheet:1,mat:'metal',lb:4,lin:2*e}); }
+    const kw=.3; add('skin','2x8','Back gable center post','x',rect(-kw,kw,bUp(kw)+.03,HR.zb),f+.04,f+.04+t,'z',HR.zb-bUp(kw)-.03,{mat:'trim'});
+    const w=7.25*I*q, c0=rt(0)+.001, line=(i,x)=>c0-i*w-sm*x, n=Math.ceil((c0-bUp(0))/w);
+    for(const k of [-1,1]) for(let i=0;i<n;i++){ const xa=line(i+.5,kw)<HR.zb?kw+.006:.01, P=[],Q=[]; for(const x of xs(xa,e,60)){ const hi=Math.min(rt(x),line(i,x)-.008), lo=Math.max(bUp(x)+.03,line(i+1,x)); if(hi-lo>.01){ P.push([k*x,lo]); Q.push([k*x,hi]); } } if(P.length>1) add('skin','1x8','Back gable slanted board','x',[...P,...Q.reverse()],f,f+n1,'d',1,{slope:-k*sm,mat:'gable',board:1});
+      if(i){ const A=[],B=[]; for(const x of xs(xa,e,60)){ const hi=Math.min(rt(x),line(i,x)+.1*q), lo=Math.max(bUp(x)+.03,line(i,x)-.1*q); if(hi-lo>.06){ A.push([k*x,lo]); B.push([k*x,hi]); } } if(A.length>1) add('skin','1x3','Back gable cover strip','x',[...A,...B.reverse()],f+n1,f+n1+.05,'d',1,{slope:-k*sm,mat:'gable2',board:1}); } }
+    // curved braces, one plank each, screwed on over the cover strips
+    const p0=[5.3,5.1], p1=[2.45,bLo(2.45)-.01], R0=4.7, dx=p1[0]-p0[0], dz=p1[1]-p0[1], L=Math.hypot(dx,dz), g=Math.sqrt(R0*R0-L*L/4), cx=(p0[0]+p1[0])/2-g*dz/L, cz=(p0[1]+p1[1])/2+g*dx/L, a0=Math.atan2(p0[1]-cz,p0[0]-cx), a1=Math.atan2(p1[1]-cz,p1[0]-cx), ar=(rr,o)=>xs(a0,a1+o,14).map(a=>[cx+rr*Math.cos(a),cz+rr*Math.sin(a)]);
+    for(const k of [-1,1]) add('skin','2x12','Back wall curved brace','x',[...ar(R0,.11),...ar(R0-t6,.03).reverse()].map(([x,z])=>[k*x,Math.min(z,bLo(x)-.01)]),f+n1+.05,f+n1+.05+t,'d',1,{slope:k*dz/dx,mat:'timber'});
+    for(const x of [-jt,0,jt]){ const z=bLo(x)+bh/2; add('skin','1x8','Painted diamond over a joint','x',[[x-.2,z],[x,z-.29],[x+.2,z],[x,z+.29]],f+.04+t,f+.04+t+n1,'z',.58,{mat:'gem',board:1}); }
+    backD={bz,bh,bLo,bUp,jt,e,sm,kw,p0,p1,R0}; } // the front of the hall shows only beside and above the entry
   const eTop=x=>ER.top(x,-Y)+SH+.07; for(const k of [-1,1]) siding('x',-Y-PL,-1,...(k<0?[-X-PL,-EN.w-SD]:[EN.w+SD,X+PL]),x=>zc,zTop(HR,-Y),[]); siding('x',-Y-PL,-1,-EN.w-SD,EN.w+SD,x=>Math.max(eTop(x),zc),zTop(HR,-Y),[],'Siding above the entry');
   const aw=2.6, az=F+5.2, aH=4.05, aR=(aw*aw+aH*aH)/(2*aw), arch=(o=0)=>u=>{ const r=aR+o, x=Math.abs(u)+aR-aw; return az+Math.sqrt(Math.max(0,r*r-x*x)); };
   siding('x',yEf-PL,-1,-EN.w-PL,EN.w+PL,lo,zTop(ER,yEf),[{c:0,r:aw+.28,up:arch(.28)}],'Entry siding board'); for(const k of [-1,1]) siding('y',k*(EN.w+PL),k,yEf-SD,-Y-SD,lo,u=>ER.top(EN.w,u)-.5,[ho(yWe,wE,w24)],'Entry siding board');
@@ -191,7 +205,7 @@ export function build(p = {}) {
   M.forEach(m=>{ if(m.axis[0]!=='d'||m.sheet||m.keep) return; const h=Math.hypot(1,m.slope), v=m.pts.map(([u,z])=>(u+z*m.slope)/h); m.len=Math.max(...v)-Math.min(...v); });
   const wide=m=>{ const h=Math.hypot(1,m.slope), v=m.pts.map(([u,z])=>(-u*m.slope+z)/h); return (Math.max(...v)-Math.min(...v))*12; }; // width of plank a sloping piece needs, inches
   const sum=f=>M.filter(f).reduce((s,m)=>s+lbs(m),0), concrete=M.filter(m=>m.mat==='concrete').reduce((s,m)=>s+m.vol,0), gE=(2*(EN.w+SD))*(EN.D-Y), gB=2*(BW+SD)*(BD);
-  const D={sweep,cedar,X,Y,xi,yi,F,H,zc,zs,zP,zW,HR,ER,EN,BW,BD,BR,Eb,xB,hw,hO,bo,bO,zBt,js,pads,py,sx,sy,ex,ey,bx,by,postAt,PY,PE,px,w24,w30,w36,wz,wB,wBay,wE,sideY,yWe,dh,ysH,ysE,yw,ye,dk,SH,base,sH,sW,nL,aw,az,aH,aR,RS,zSeat,tb,wide,sweepLen,
+  const D={sweep,cedar,back,backD,X,Y,xi,yi,F,H,zc,zs,zP,zW,HR,ER,EN,BW,BD,BR,Eb,xB,hw,hO,bo,bO,zBt,js,pads,py,sx,sy,ex,ey,bx,by,postAt,PY,PE,px,w24,w30,w36,wz,wB,wBay,wE,sideY,yWe,dh,ysH,ysE,yw,ye,dk,SH,base,sH,sW,nL,aw,az,aH,aR,RS,zSeat,tb,wide,sweepLen,
     sweepLb:sum(m=>m.layer==='sweep'&&/sweep, /.test(m.name)&&/^Hall/.test(m.name)),hornLb:sum(m=>/^Hall upturned/.test(m.name))/2,
     roofA,roofPlan,concrete,door,nWin:wins.length,nRaft:ysH.length+ysE.length,parts:[(2*(X+SD))*(2*(Y+SD)),gE,gB],gross:(2*(X+SD))*(2*(Y+SD))+gE+gB,inside:4*xi*yi+2*EN.xi*(EN.D-t4-Y)+2*hw*t6+(2*(BW-t4))*(BD-t4)+2*bo*t6,peak:HR.tip+.06,capLin:M.reduce((s,m)=>s+(m.lin||0),0),nBr:M.filter(m=>m.bracket).length,
     minSlope:Math.min(...ysH.map(HR.sT),...ysE.map(ER.sT)),solid:{front:2*(X-hw),back:2*(X-w30.h),right:2*Y-4*w30.h,left:2*(Y-bo)}};

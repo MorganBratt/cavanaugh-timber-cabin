@@ -74,6 +74,7 @@ ul{margin:0;padding-left:1.15em;display:grid;gap:8px}
     <div><div class="lab">Pull the layers apart</div><input type="range" id="explode" min="0" max="100" value="0" aria-label="Pull the layers apart"></div>
     <fieldset><legend>Sweeping timbers</legend><div class="seg" data-k="sweep"><button data-v="1">Bent and glued</button><button data-v="0">Sawn and bolted</button></div></fieldset>
     <fieldset><legend>Roof</legend><div class="seg" data-k="cedar"><button data-v="0">Plum asphalt</button><button data-v="1">Stained cedar</button></div></fieldset>
+    <fieldset><legend>Back wall</legend><div class="seg" data-k="back"><button data-v="1">With accents</button><button data-v="0">Plain boards</button></div></fieldset>
     <fieldset><legend>Time of day</legend><div class="seg" data-k="eve"><button data-v="0">Day</button><button data-v="1">Evening</button></div></fieldset>
     <fieldset><legend>Swing the door</legend><div class="seg" data-k="open"><button data-v="0">Shut</button><button data-v="1">Open</button></div></fieldset>
     <fieldset><legend>Show</legend><div class="checks" id="layers"></div></fieldset>
@@ -114,7 +115,8 @@ ul{margin:0;padding-left:1.15em;display:grid;gap:8px}
     <ul>
       <li><b>The swept roof.</b> A plywood web stands on the straight ridge beam and is cut to the curve. All the rafters are straight 2x6s. Only their angles change.</li>
       <li><b>Flared eaves.</b> A flatter tail beside each rafter kicks the eaves out and lifts them at the corners.</li>
-      <li><b>Stepped roofs.</b> The entry roof passes under the big gable, and the side bay sits under a longer stretch of the main roof. There are no valleys, which are the joints most likely to leak.</li></ul>
+      <li><b>Stepped roofs.</b> The entry roof passes under the big gable, and the side bay sits under a longer stretch of the main roof. There are no valleys, which are the joints most likely to leak.</li>
+      <li><b>The back wall.</b> A curved band follows the same line as the ridge. Braces spring from the posts, and the gable boards run with the roof. It is all trim, so you can add it any time or leave the wall plain.</li></ul>
     <ul>
       <li><b>Six big posts.</b> Each is a treated 6x6 inside a tapered box of 1x8s, on a stone base. They hold up the ends of the eave beams.</li>
       <li><b>Round windows.</b> Stock square windows sit behind round plywood rings. Try the evening setting to see them lit.</li>
@@ -146,7 +148,7 @@ ul{margin:0;padding-left:1.15em;display:grid;gap:8px}
   <div class="scroll"><table><thead><tr><th>Size</th><th>Buy</th><th class="n">Pieces cut</th><th class="n wide">Heaviest</th><th class="n">Board feet</th><th class="wide">Used for (cut length in feet)</th></tr></thead><tbody id="lumber"></tbody></table></div>
   <div class="row"><button id="csv">Copy cut list</button><button id="csvdl" hidden>Download cut list (CSV)</button><button id="stl" hidden>Download model (STL, inches)</button><span id="msg" role="status"></span></div>
   <div><h2 style="font-size:28px;margin:12px 0 8px">Build drawings</h2><p>Printable step-by-step sheets, 11 x 17 in, with both ways to make the sweep. They are concept drawings, so have a structural engineer review them before you build.</p>
-  <ul><li><a href="files/sylvan-build-drawings.pdf">Build drawings (PDF, 35 sheets)</a></li></ul></div>
+  <ul><li><a href="files/sylvan-build-drawings.pdf">Build drawings (PDF, 36 sheets)</a></li></ul></div>
   <div><h2 style="font-size:28px;margin:12px 0 8px">Cutting plan</h2><p>How each length you buy gets cut. Hatching is offcut. Boards are left out because you cut those to fit as you go. The Cut sheet view at the top shows every piece, boards included.</p></div><div id="patterns"></div>
   <div><h3 style="margin-bottom:10px">Also needed</h3><ul id="other"></ul></div>
 </div></section>
