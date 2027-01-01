@@ -13,6 +13,7 @@ Each design has its own folder and its own page. Folders share no files except t
 - `minka/`: a gassho-style Japanese farmhouse in lumberyard sizes, laid out the same way.
 - `hobbit/`: the hobbit-inspired cabin with a round front and a curved living roof, laid out the same way.
 - `hobbit-alternate/`: the alternate hobbit cabin, an eight-sided hall with a dome, an entry tunnel and a nook, laid out the same way.
+- `sylvan/`: the sylvan cabin, a small hall with a sweeping curved ridge timber, a lower entry and a window-seat bay, laid out the same way.
 
 - `prices/`: the one shared part. `prices.csv` is the price list for every design, `pricing.js` does the sums and `index.html` compares the designs.
 
