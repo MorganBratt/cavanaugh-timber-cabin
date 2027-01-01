@@ -1,0 +1,4 @@
+export const extras=({members:M,D,hw,wins})=>{ const ar=nom=>M.filter(m=>m.nom===nom).reduce((t,m)=>t+(m.area||0),0), sheets=nom=>Math.ceil(ar(nom)*1.12/32), win=w=>wins.filter(o=>Math.round((o.u1-o.u0)*12)===w).length, yd=D.concrete/27, n=l=>M.filter(m=>m.layer===l).length;
+  return [['concrete',yd],['shortload',yd<5?1:0],['rebar',yd],['postbase8',8],['holddown',8],['ply12',sheets('Plywood')],['ply34',sheets('Floor plywood')],['ply58',sheets('Roof plywood')],['wrap',ar('Plywood')*1.1],
+    ['underlay',D.roofArea*1.1],['asphalt',Math.ceil(ar('Shingles')*1.1/33.3)],['win30',win(30)],['win24',win(24)],['win18',win(18)],['door',1],
+    ['bolt34',hw.length],['washer34',hw.length*2],['screw',(n('brace')+n('knee'))*4],['tie',2*D.nRaft+30],['strap',2*D.braces.length+16],['hinge',D.boards?2:0],['fasteners',1],['flashing',1],['stain',1],['gravel',1]]; };
