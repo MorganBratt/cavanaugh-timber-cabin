@@ -1,10 +1,12 @@
-# Cavanaugh timber cabin
+# Cavanaugh cabin designs
 
-An interactive 3D framing model of a 12 x 16 ft timber cabin, with its cut list and step-by-step build drawings.
+Each design has its own folder and its own page. Folders share no files, so changing one design can't affect another.
 
-- `index.html`, `app.js`, `cabin.js`: the 3D model. `cabin.js` holds the framing, lumber takeoff and load checks.
-- `files/`: build drawings (PDF), 3D model (STL, inches) and cut list (CSV) for the 12 x 16 design.
+- `index.html`: the page that lists the designs.
+- `timber-cabin/`: the 12 x 16 ft timber cabin. `cabin.js` holds the framing, lumber takeoff and load checks, `app.js` is the 3D viewer, and `files/` has the build drawings (PDF), model (STL, inches) and cut list (CSV).
 
-To run it on your computer, start `python3 -m http.server` in this folder and open http://localhost:8000.
+To add a design, make a folder with its own `index.html`, scripts, files and `preview.jpg`, then add an entry to the list in the main `index.html`.
+
+To run the site on your computer, start `python3 -m http.server` in this folder and open http://localhost:8000.
 
 These are concept drawings. A structural engineer must review them before anyone orders lumber or builds.
